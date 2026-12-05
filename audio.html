@@ -150,7 +150,7 @@
       <a href="index.html">Home</a
       ><a href="compression-fundamentals.html">1 Fundamentals</a
       ><a href="image.html">2 Image</a><a href="video.html">3 Video</a
-      ><a href="audio-compression.html">4 Audio</a><a href="comparison.html">5 Comparison</a
+      ><a href="audio.html">4 Audio</a><a href="comparison.html">5 Comparison</a
       ><a href="applications.html">6 Applications</a
       ><a href="resources.html">Resource library</a>
     </nav>
@@ -164,82 +164,45 @@
       </p>
       <div class="box">
         <strong>Learning goals.</strong> After this page you can:<br />
-        (1) compute raw uncompressed PCM audio bitrate and file size<br />
-        (2) explain how psychoacoustic masking removes perceptual redundancy in lossy audio<br />
-        (3) distinguish lossless audio codecs (FLAC, ALAC) from lossy codecs (MP3, AAC, Opus)<br />
-        (4) choose an appropriate audio codec and bitrate for music streaming, voice chat, or archiving.
+        (1) compute raw PCM audio bitrate and size<br />
+        (2) explain frequency and temporal masking in perceptual coding<br />
+        (3) compare lossless (FLAC, ALAC) and lossy (MP3, AAC, Opus) codecs<br />
+        (4) match audio formats to streaming, real-time voice, and archive needs.
       </div>
     </header>
 
     <main>
       <h2>1. Core ideas</h2>
-
-      <h3>Why uncompressed digital audio is large</h3>
       <p>
-        Continuous analog sound waves are digitized via sampling and quantization,
-        typically forming Pulse-Code Modulation (PCM). Uncompressed CD-quality
-        stereo audio uses a <strong>44.1 kHz</strong> sampling rate,
-        <strong>16-bit</strong> sample depth, and <strong>2 channels</strong>,
-        generating a high constant bitrate before compression is applied.
+        Uncompressed Pulse-Code Modulation (PCM) audio stores every sample
+        directly, so 44.1 kHz, 16-bit stereo sound generates 1,411.2 kbps and
+        consumes heavy storage and bandwidth. <strong>Lossless</strong> audio
+        codecs (FLAC, ALAC) predict sample patterns and apply entropy coding to
+        shrink files without altering a single sample.
       </p>
-
-      <h3>Lossless vs. lossy audio compression</h3>
       <p>
-        <strong>Lossless audio</strong> codecs (such as FLAC and ALAC) use
-        linear prediction and entropy coding to shrink PCM data without losing a
-        single sample, allowing bit-exact reconstruction.<br />
-        <strong>Lossy audio</strong> codecs (such as MP3, AAC, and Opus) apply
-        filterbanks or the Modified Discrete Cosine Transform (MDCT) and discard
-        sound components that human ears are unlikely to perceive, achieving much
-        smaller files at lower bitrates.
-      </p>
-
-      <h3>Psychoacoustic model: perceptual redundancy</h3>
-      <p>
-        Lossy audio compression relies on human auditory perception rather than
-        waveform accuracy alone:
-      </p>
-      <ul>
-        <li>
-          <strong>Audible frequency range:</strong> Healthy young human hearing
-          generally spans roughly <strong>20 Hz to 20 kHz</strong>, with peak
-          sensitivity around the midrange frequencies used in speech and music.
-        </li>
-        <li>
-          <strong>Frequency masking:</strong> A loud sound at one frequency can
-          raise the hearing threshold of nearby frequencies, making softer
-          signals close in frequency inaudible.
-        </li>
-        <li>
-          <strong>Temporal masking:</strong> Soft sounds occurring just before
-          (<em>pre-masking</em>) or shortly after (<em>post-masking</em>) a
-          sudden loud transient can be masked by the stronger signal.
-        </li>
-      </ul>
-
-      <h3>Bitrate and quality trade-offs</h3>
-      <p>
-        Audio compression performance is commonly measured by <strong>bitrate</strong>
-        (kbps) and perceived audio quality. Higher bitrates preserve more
-        harmonic detail and reduce coding artifacts (such as pre-echo or metallic
-        ringing), whereas lower bitrates save bandwidth and storage at the cost
-        of higher perceptual distortion.
+        <strong>Lossy</strong> codecs (MP3, AAC, Opus) add a
+        <em>psychoacoustic model</em> that removes perceptual redundancy:
+        <strong>frequency masking</strong> occurs when a loud tone raises the
+        hearing threshold of nearby frequencies, while <strong>temporal
+        masking</strong> hides quiet sounds right before or after a strong
+        transient. Transforming signals with filterbanks or the Modified Discrete
+        Cosine Transform (MDCT) lets the quantizer drop inaudible detail.
       </p>
 
       <h2>2. Concept diagram</h2>
       <figure>
         <svg
-          viewBox="0 0 720 250"
+          viewBox="0 0 720 230"
           role="img"
           aria-labelledby="at ad"
           xmlns="http://www.w3.org/2000/svg"
         >
-          <title id="at">Perceptual lossy audio coding and decoding pipeline</title>
+          <title id="at">Perceptual lossy audio coding pipeline</title>
           <desc id="ad">
-            PCM audio splits into a time-frequency transform bank and a
-            psychoacoustic model that sets masking thresholds for quantization,
-            followed by entropy coding, bitstream framing, and inverse steps on
-            the decoder side.
+            PCM input enters a filterbank or MDCT transform and a psychoacoustic
+            model, feeds perceptual quantization and entropy coding into a
+            bitstream, and reverses the steps on decode.
           </desc>
           <defs>
             <marker
@@ -260,315 +223,240 @@
           >
             <rect
               x="10"
-              y="22"
+              y="20"
               width="105"
-              height="48"
+              height="46"
               rx="6"
               fill="#e8f1f2"
               stroke="#0b6e7f"
             />
-            <text x="62" y="43" fill="#1d2a2f">PCM Audio</text>
-            <text x="62" y="59" fill="#1d2a2f">(44.1kHz / 16b)</text>
-
+            <text x="62" y="40" fill="#1d2a2f">PCM Input</text>
+            <text x="62" y="56" fill="#1d2a2f">44.1kHz / 16b</text>
             <rect
               x="145"
-              y="22"
+              y="20"
               width="125"
-              height="48"
+              height="46"
               rx="6"
               fill="#e8f1f2"
               stroke="#0b6e7f"
             />
-            <text x="207" y="43" fill="#1d2a2f">Filterbank /</text>
-            <text x="207" y="59" fill="#1d2a2f">MDCT Transform</text>
-
+            <text x="207" y="40" fill="#1d2a2f">MDCT /</text>
+            <text x="207" y="56" fill="#1d2a2f">Filterbank</text>
             <rect
               x="145"
-              y="95"
+              y="88"
               width="155"
-              height="44"
+              height="42"
               rx="6"
               fill="#fdebd3"
               stroke="#b86a00"
               stroke-dasharray="5 3"
             />
-            <text x="222" y="114" fill="#1d2a2f">Psychoacoustic Model</text>
-            <text x="222" y="130" fill="#1d2a2f">(Masking Threshold)</text>
-
+            <text x="222" y="106" fill="#1d2a2f">Psychoacoustic</text>
+            <text x="222" y="122" fill="#1d2a2f">Masking Model</text>
             <rect
               x="305"
-              y="22"
+              y="20"
               width="125"
-              height="48"
+              height="46"
               rx="6"
               fill="#fdebd3"
               stroke="#b86a00"
               stroke-dasharray="5 3"
             />
-            <text x="367" y="43" fill="#1d2a2f">Perceptual</text>
-            <text x="367" y="59" fill="#1d2a2f">Quantization</text>
-
+            <text x="367" y="40" fill="#1d2a2f">Perceptual</text>
+            <text x="367" y="56" fill="#1d2a2f">Quantization</text>
             <rect
               x="460"
-              y="22"
+              y="20"
               width="110"
-              height="48"
+              height="46"
               rx="6"
               fill="#e8f1f2"
               stroke="#0b6e7f"
             />
-            <text x="515" y="43" fill="#1d2a2f">Entropy</text>
-            <text x="515" y="59" fill="#1d2a2f">Coding</text>
-
+            <text x="515" y="40" fill="#1d2a2f">Entropy</text>
+            <text x="515" y="56" fill="#1d2a2f">Coding</text>
             <rect
               x="600"
-              y="22"
+              y="20"
               width="110"
-              height="48"
+              height="46"
               rx="6"
               fill="#d8ead3"
               stroke="#3b7d2c"
             />
-            <text x="655" y="43" fill="#1d2a2f">Encoded</text>
-            <text x="655" y="59" fill="#1d2a2f">Bitstream</text>
-
+            <text x="655" y="40" fill="#1d2a2f">Bitstream</text>
+            <text x="655" y="56" fill="#1d2a2f">Output</text>
             <path
-              d="M115 46H143M270 46H303M430 46H458M570 46H598"
+              d="M115 43H143M270 43H303M430 43H458M570 43H598"
               stroke="#52636a"
               stroke-width="1.5"
               marker-end="url(#aa)"
             />
             <path
-              d="M115 58 L143 115"
-              stroke="#52636a"
-              stroke-width="1.5"
-              fill="none"
-              marker-end="url(#aa)"
-            />
-            <path
-              d="M300 117 L367 117 L367 72"
+              d="M115 55 L143 108M300 109 L367 109 L367 68"
               stroke="#b86a00"
               stroke-width="1.5"
               stroke-dasharray="4 3"
               fill="none"
               marker-end="url(#aa)"
             />
-
             <rect
               x="10"
-              y="178"
-              width="115"
-              height="48"
+              y="165"
+              width="700"
+              height="42"
               rx="6"
               fill="#e8f1f2"
               stroke="#0b6e7f"
             />
-            <text x="67" y="199" fill="#1d2a2f">Reconstructed</text>
-            <text x="67" y="215" fill="#1d2a2f">PCM Audio</text>
-
-            <rect
-              x="160"
-              y="178"
-              width="135"
-              height="48"
-              rx="6"
-              fill="#e8f1f2"
-              stroke="#0b6e7f"
-            />
-            <text x="227" y="199" fill="#1d2a2f">Inverse MDCT /</text>
-            <text x="227" y="215" fill="#1d2a2f">Synthesis Filter</text>
-
-            <rect
-              x="330"
-              y="178"
-              width="115"
-              height="48"
-              rx="6"
-              fill="#fdebd3"
-              stroke="#b86a00"
-              stroke-dasharray="5 3"
-            />
-            <text x="387" y="199" fill="#1d2a2f">Dequantization</text>
-            <text x="387" y="215" fill="#1d2a2f">(lossy only)</text>
-
-            <rect
-              x="480"
-              y="178"
-              width="110"
-              height="48"
-              rx="6"
-              fill="#e8f1f2"
-              stroke="#0b6e7f"
-            />
-            <text x="535" y="199" fill="#1d2a2f">Entropy</text>
-            <text x="535" y="215" fill="#1d2a2f">Decoding</text>
-
-            <path
-              d="M655 72V202H592M478 202H447M328 202H297M158 202H127"
-              stroke="#52636a"
-              stroke-width="1.5"
-              fill="none"
-              marker-end="url(#aa)"
-            />
+            <text x="360" y="191" fill="#1d2a2f">
+              Decoder: Bitstream → Entropy Decode → Dequantize → Inverse MDCT/Filterbank → Reconstructed PCM
+            </text>
           </g>
         </svg>
         <figcaption>
-          Figure 1. Lossy perceptual audio coding pipeline. Based on standard
-          perceptual audio coding architecture (ISO/IEC 11172-3 / 13818-7).
+          Figure 1. Original diagram of perceptual lossy audio coding (created
+          by author based on Painter &amp; Spanias, 2000, and RFC 6716).
         </figcaption>
       </figure>
 
-      <h2>3. Worked example: bitrate and size calculation</h2>
-      <h3>Uncompressed stereo CD audio (1 minute)</h3>
-      <pre>
-Sample rate : 44,100 samples/sec
-Bit depth   : 16 bits/sample
-Channels    : 2 (stereo)
-
-Raw bitrate = 44,100 * 16 * 2 = 1,411,200 bps = 1,411.2 kbps (~1.41 Mbps)
-1-minute raw size = 1,411,200 * 60 / 8 = 10,584,000 bytes ≈ 10.09 MiB</pre
-      >
-      <p>
-        <strong>Comparison at 1 minute:</strong> A lossless FLAC track at
-        roughly 50–60% of raw size takes about <strong>5.0–6.0 MiB</strong>
-        (ratio ≈ 1.7:1–2.0:1), whereas a <strong>256 kbps</strong> AAC or MP3
-        stream uses <code>256,000 * 60 / 8 = 1,920,000 bytes ≈ 1.83 MiB</code>
-        (ratio ≈ 5.5:1 relative to raw PCM).
-      </p>
-
-      <h2>4. Comparison tables</h2>
-      <h3>Table 1. Common audio compression formats</h3>
+      <h2>3. Structured synthesis</h2>
       <div class="scroll">
         <table>
           <tr>
             <th>Format</th>
-            <th>Type</th>
+            <th>Mode</th>
             <th>Typical Bitrate / Ratio</th>
-            <th>Strengths &amp; Common Use</th>
+            <th>Primary Use</th>
           </tr>
           <tr>
-            <td>WAV / PCM</td>
+            <td>PCM / WAV</td>
             <td>Uncompressed</td>
             <td>1,411.2 kbps (CD stereo); 1:1</td>
-            <td>Exact samples, zero codec delay; editing, mastering, raw capture</td>
+            <td>Studio editing, mastering, reference audio</td>
           </tr>
           <tr>
             <td>FLAC / ALAC</td>
             <td>Lossless</td>
-            <td>~700–1,000 kbps (CD); ~1.4:1–2:1</td>
-            <td>Bit-exact recovery; lossless music libraries and archival storage</td>
+            <td>~700–1,000 kbps; ~1.4:1–2:1</td>
+            <td>Archival storage and lossless music libraries</td>
           </tr>
           <tr>
-            <td>MP3</td>
+            <td>MP3 / AAC</td>
             <td>Lossy</td>
             <td>128–320 kbps; ~4.4:1–11:1</td>
-            <td>Near-universal hardware/browser compatibility; legacy music files</td>
-          </tr>
-          <tr>
-            <td>AAC</td>
-            <td>Lossy</td>
-            <td>128–256 kbps; ~5.5:1–11:1</td>
-            <td>Better efficiency than MP3 at similar bitrates; streaming &amp; mobile</td>
+            <td>Music streaming and broad device playback</td>
           </tr>
           <tr>
             <td>Opus</td>
             <td>Lossy</td>
             <td>~16–64 kbps (voice), ~96–192 kbps (music)</td>
-            <td>Low latency and adaptive bitrate; WebRTC, VoIP, gaming chat, streaming</td>
+            <td>Low-latency voice chat, WebRTC, adaptive streaming</td>
           </tr>
         </table>
       </div>
       <p class="meta">
-        Sources: ITU-R BS.1116 / perceptual coding principles; IETF RFC 6716
-        (Opus); ISO/IEC 13818-7 (AAC).
+        1-minute raw CD stereo size: <code>44,100 × 16 × 2 × 60 / 8 = 10,584,000 bytes</code>
+        (≈ 10.09 MiB). Sources: IETF RFC 6716; Xiph.Org FLAC specification.
       </p>
 
-      <h2>5. Real-world applications</h2>
+      <h2>4. Applications</h2>
       <ol>
         <li>
-          <strong>Music streaming platforms.</strong> Services deliver lossy
-          streams such as AAC or Opus for mobile data efficiency while offering
-          lossless FLAC/ALAC tiers for listeners who want bit-accurate audio.
+          <strong>Real-time voice and WebRTC calls:</strong> Applications such as
+          WebRTC and voice chat use <strong>Opus</strong> (RFC 6716) because it
+          combines low-delay speech and MDCT music modes while scaling bitrate
+          dynamically on changing networks.
         </li>
         <li>
-          <strong>Real-time voice chat and conferencing.</strong> Applications like
-          Discord, Zoom, and WebRTC favor <strong>Opus</strong> because it
-          adjusts frame size and bitrate dynamically under fluctuating network
-          conditions with very low latency.
+          <strong>Music streaming tiers:</strong> Streaming services deliver lossy
+          AAC or Opus for mobile bandwidth efficiency and offer lossless FLAC
+          or ALAC streams for bit-accurate listening (Xiph.Org FLAC; ISO/IEC
+          13818-7).
         </li>
       </ol>
 
-      <h2>6. How this page connects to others</h2>
+      <h2>5. Connections</h2>
       <ul>
         <li>
-          <strong>Compression Fundamentals</strong> (<a
-            href="compression-fundamentals.html"
-            >Student 1</a
-          >): Introduces entropy, lossless vs. lossy trade-offs, and the
-          rate–distortion curve that governs audio bitrate selection.
+          <a href="compression-fundamentals.html">Compression Fundamentals</a>
+          explains entropy limits, quantization distortion, and rate–distortion
+          trade-offs that underpin perceptual audio bit allocation.
         </li>
         <li>
-          <strong>Image &amp; Video Compression</strong> (<a href="image.html"
-            >Student 2</a
-          >
-          and <a href="video.html">Student 3</a>): Like visual codecs that
-          remove spatial/temporal redundancy and quantize high-frequency detail,
-          audio codecs combine signal transforms with perceptual thresholds.
+          <a href="video.html">Video Compression Technologies</a> and
+          <a href="comparison.html">Comparison of Compression Technologies</a>
+          show how audio bitrates pair with video streams and how codecs compare
+          on quality, complexity, and latency.
         </li>
       </ul>
 
-      <h2>7. Curated resources</h2>
+      <h2>6. Annotated resources</h2>
       <ol>
         <li>
-          <strong>IETF RFC 6716, "Definition of the Opus Audio Codec"</strong>,
-          J.-M. Valin, K. Vos, T. Terriberry. Internet Standard, 2012.
+          <strong>"Definition of the Opus Audio Codec"</strong>, J.-M. Valin,
+          K. Vos, T. Terriberry (IETF). Internet Standard (RFC 6716), 2012.
           <a href="https://www.rfc-editor.org/rfc/rfc6716"
             >https://www.rfc-editor.org/rfc/rfc6716</a
-          >. <em>Supports:</em> low-delay speech and music coding in Opus.
-          <em>Open it to</em> see how speech and MDCT audio modes are combined.
+          >. Supports low-latency speech and audio coding. Read it to see how
+          linear prediction and MDCT work together in one codec.
         </li>
         <li>
-          <strong>Xiph.Org FLAC Specification</strong>, Josh Coalson. Technical
-          documentation.
-          <a href="https://xiph.org/flac/format.html"
-            >https://xiph.org/flac/format.html</a
-          >. <em>Supports:</em> lossless audio compression frame structure and
-          linear prediction. <em>Open it to</em> inspect how lossless audio
-          achieves exact reconstruction.
-        </li>
-        <li>
-          <strong>"Perceptual Coding of Digital Audio"</strong>, Ted Painter and
-          Andreas Spanias. Journal paper, <em>Proceedings of the IEEE</em>,
-          2000. DOI:
+          <strong>"Perceptual Coding of Digital Audio"</strong>, T. Painter and
+          A. Spanias. Journal article, <em>Proceedings of the IEEE</em>, 2000.
+          DOI:
           <a href="https://doi.org/10.1109/5.830229"
             >10.1109/5.830229</a
-          >. <em>Supports:</em> psychoacoustic masking models and filterbank
-          coding. <em>Open it to</em> read a foundational overview of
-          perceptual audio compression.
+          >. Supports frequency and temporal masking models. Read it for a
+          rigorous overview of psychoacoustic thresholds.
+        </li>
+        <li>
+          <strong>"FLAC Format Specification"</strong>, Xiph.Org Foundation.
+          Technical specification, current.
+          <a href="https://xiph.org/flac/format.html"
+            >https://xiph.org/flac/format.html</a
+          >. Supports lossless audio prediction and frame structure. Read it to
+          see how exact sample recovery is achieved without lossy quantization.
+        </li>
+        <li>
+          <strong>"Introduction to Audio Compression"</strong>, Stanford
+          CCRMA / Julius O. Smith III. Course notes / tutorial.
+          <a href="https://ccrma.stanford.edu/~jos/sasp/"
+            >https://ccrma.stanford.edu/~jos/sasp/</a
+          >. Supports sampling, PCM, and spectral audio concepts. Read it to
+          connect discrete-time signal fundamentals with audio coding.
+        </li>
+        <li>
+          <strong>"ISO/IEC 13818-7 (MPEG-2 Advanced Audio Coding, AAC)"</strong>,
+          ISO/IEC standard overview. Technical standard, 2006.
+          <a href="https://www.iso.org/standard/43345.html"
+            >https://www.iso.org/standard/43345.html</a
+          >. Supports high-efficiency perceptual music coding. Read it to
+          identify the standard behind modern AAC streaming.
         </li>
       </ol>
 
-      <h2>8. Reflection and verification</h2>
+      <h2>7. Reflection</h2>
       <p>
-        <strong>Key learning points:</strong> Audio compression reduces data size
-        either losslessly via prediction and entropy coding (FLAC) or lossily
-        by exploiting human auditory masking thresholds (AAC, Opus, MP3).<br />
-        <strong>Misconception:</strong> "Higher sample rate or bitrate always
-        sounds better regardless of playback gear and source." Beyond human
-        hearing limits or low-bitrate bottlenecks, higher numbers mainly
-        increase file size and bandwidth rather than audible detail.<br />
-        <strong>Verified claim:</strong> Uncompressed 44.1 kHz, 16-bit stereo
-        PCM equals <code>44,100 × 16 × 2 = 1,411,200 bits/s</code> (1,411.2
-        kbps), which is <code>10,584,000 bytes</code> (≈ 10.09 MiB) per minute.
+        Key takeaways are that lossless audio preserves exact PCM samples via
+        prediction and entropy coding, while lossy codecs discard perceptually
+        masked components to cut bitrate. A common misconception is that higher
+        sample rates or bitrates always yield audible gains regardless of human
+        hearing limits and playback conditions. A verified claim is that
+        44.1 kHz, 16-bit stereo PCM equals 1,411.2 kbps (10,584,000 bytes per
+        minute), confirmed by direct arithmetic from sampling rate, bit depth,
+        and channel count.
       </p>
 
-      <h2>9. AI and Source Use</h2>
+      <h2>8. AI and Source Use</h2>
       <p>
-        I used AI to help structure the audio compression sections, draft
-        clear technical explanations, and format the HTML layout matching the
-        group template. I reviewed the content, verified the PCM bitrate and
-        file-size math by hand, and checked technical claims against the listed
-        references.
+        I used AI to draft section structure, refine English wording, and build
+        the HTML/SVG layout matching the template. I verified bitrate math by
+        hand and checked technical claims against IETF RFC 6716, the Xiph.Org
+        FLAC specification, and Painter &amp; Spanias (2000).
       </p>
     </main>
     <footer>
