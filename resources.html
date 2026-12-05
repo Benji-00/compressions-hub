@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Resource Library | Multimedia Compression Learning Hub</title>
+    <style>
+      :root {
+        --bg: #fbfbf8;
+        --ink: #1d2a2f;
+        --mute: #52636a;
+        --line: #cfd8da;
+        --accent: #0b6e7f;
+        --soft: #e8f1f2;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #141b1e;
+          --ink: #e4ecee;
+          --mute: #9db0b6;
+          --line: #2e3d42;
+          --accent: #5cc4d6;
+          --soft: #1c2a2e;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          17px/1.65 Georgia,
+          "Noto Serif TC",
+          serif;
+      }
+      main,
+      header,
+      footer,
+      nav {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      nav {
+        padding-top: 14px;
+        font:
+          15px system-ui,
+          sans-serif;
+        color: var(--mute);
+      }
+      nav a {
+        margin-right: 14px;
+      }
+      a {
+        color: var(--accent);
+      }
+      h1 {
+        font:
+          700 2rem/1.2 system-ui,
+          sans-serif;
+        margin: 0.6em 0 0.2em;
+      }
+      h2 {
+        font:
+          650 1.3rem/1.3 system-ui,
+          sans-serif;
+        margin: 2em 0 0.5em;
+        padding-top: 0.8em;
+        border-top: 1px solid var(--line);
+      }
+      .meta {
+        font:
+          15px system-ui,
+          sans-serif;
+        color: var(--mute);
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+        min-width: 640px;
+      }
+      th,
+      td {
+        border: 1px solid var(--line);
+        padding: 8px 10px;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: var(--soft);
+      }
+      :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="Site">
+      <a href="index.html">Home</a
+      ><a href="compression-fundamentals.html">1 Fundamentals</a
+      ><a href="image.html">2 Image</a><a href="video.html">3 Video</a
+      ><a href="audio.html">4 Audio</a><a href="comparison.html">5 Comparison</a
+      ><a href="applications.html">6 Applications</a
+      ><a href="resources.html">Resource library</a
+      ><a href="contributions.html">Team contributions</a>
+    </nav>
+    <header>
+      <h1>Resource Library</h1>
+      <p class="meta">
+        An organized index of the papers, standards, tutorials and tools cited
+        across this site. Each page also gives its own annotations. Group 9.
+      </p>
+    </header>
+    <main>
+      <h2>Page 1: Compression Fundamentals (吳冠柏)</h2>
+      <div class="scroll">
+        <table>
+          <tr>
+            <th>Resource</th>
+            <th>Type, year</th>
+            <th>Link</th>
+            <th>Concept</th>
+          </tr>
+          <tr>
+            <td>A Mathematical Theory of Communication, C. E. Shannon</td>
+            <td>Paper, 1948</td>
+            <td>
+              <a href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x"
+                >DOI</a
+              >
+            </td>
+            <td>Entropy, lossless limit</td>
+          </tr>
+          <tr>
+            <td>
+              A Method for the Construction of Minimum-Redundancy Codes, D. A.
+              Huffman
+            </td>
+            <td>Paper, 1952</td>
+            <td>
+              <a href="https://doi.org/10.1109/JRPROC.1952.273898">DOI</a>
+            </td>
+            <td>Huffman coding</td>
+          </tr>
+          <tr>
+            <td>
+              Arithmetic Coding for Data Compression, Witten, Neal, Cleary
+            </td>
+            <td>Paper, 1987</td>
+            <td><a href="https://doi.org/10.1145/214762.214771">DOI</a></td>
+            <td>Arithmetic coding</td>
+          </tr>
+          <tr>
+            <td>
+              RFC 1951, DEFLATE Compressed Data Format Specification 1.3, P.
+              Deutsch (IETF)
+            </td>
+            <td>Standard, 1996</td>
+            <td><a href="https://www.rfc-editor.org/rfc/rfc1951">URL</a></td>
+            <td>LZ77 + Huffman in PNG/ZIP</td>
+          </tr>
+          <tr>
+            <td>
+              An Explanation of the Deflate Algorithm, A. Feldspar (zlib.net)
+            </td>
+            <td>Tutorial, 1997</td>
+            <td><a href="https://www.zlib.net/feldspar.html">URL</a></td>
+            <td>Redundancy, LZ77, Huffman</td>
+          </tr>
+          <tr>
+            <td>
+              ITU-T Recommendation T.4, Group 3 facsimile terminals (ITU-T)
+            </td>
+            <td>Standard</td>
+            <td><a href="https://www.itu.int/rec/T-REC-T.4/en">URL</a></td>
+            <td>Run-length + Huffman in fax</td>
+          </tr>
+        </table>
+      </div>
+      <h2>Page 2: Image Compression Technologies (陳浩瑀)</h2>
+      <p class="meta">[Add rows in the same format.]</p>
+      <h2>Page 3: Video Compression Technologies (吳建翰)</h2>
+      <p class="meta">[Add rows in the same format.]</p>
+      <h2>Page 4: Audio Compression Technologies (陳皓澤)</h2>
+      <p class="meta">[Add rows in the same format.]</p>
+      <h2>Page 5: Comparison of Compression Technologies (呂銘家)</h2>
+      <p class="meta">[Add rows in the same format.]</p>
+      <h2>Page 6: Applications and Emerging Developments (郭家維)</h2>
+      <p class="meta">[Add rows in the same format.]</p>
+    </main>
+    <footer>
+      <p class="meta"><a href="index.html">Back to homepage</a></p>
+    </footer>
+  </body>
+</html>
