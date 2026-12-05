@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      Audio Compression | Multimedia Compression Learning Hub
+    </title>
+    <style>
+      :root {
+        --bg: #fbfbf8;
+        --ink: #1d2a2f;
+        --mute: #52636a;
+        --line: #cfd8da;
+        --accent: #0b6e7f;
+        --soft: #e8f1f2;
+        --code: #f0f3f3;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #141b1e;
+          --ink: #e4ecee;
+          --mute: #9db0b6;
+          --line: #2e3d42;
+          --accent: #5cc4d6;
+          --soft: #1c2a2e;
+          --code: #1f2b2f;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          17px/1.65 Georgia,
+          "Noto Serif TC",
+          serif;
+      }
+      main,
+      header,
+      footer,
+      nav {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      nav {
+        padding-top: 14px;
+        font:
+          15px system-ui,
+          sans-serif;
+        color: var(--mute);
+      }
+      nav a {
+        margin-right: 14px;
+      }
+      a {
+        color: var(--accent);
+      }
+      h1 {
+        font:
+          700 2rem/1.2 system-ui,
+          sans-serif;
+        margin: 0.6em 0 0.2em;
+      }
+      h2 {
+        font:
+          650 1.3rem/1.3 system-ui,
+          sans-serif;
+        margin: 2.2em 0 0.5em;
+        padding-top: 0.8em;
+        border-top: 1px solid var(--line);
+      }
+      h3 {
+        font:
+          600 1.05rem system-ui,
+          sans-serif;
+        margin: 1.4em 0 0.3em;
+      }
+      .meta {
+        font:
+          15px system-ui,
+          sans-serif;
+        color: var(--mute);
+      }
+      .box {
+        background: var(--soft);
+        border-left: 4px solid var(--accent);
+        padding: 12px 16px;
+        margin: 1em 0;
+      }
+      pre,
+      code {
+        font-family: ui-monospace, Consolas, monospace;
+        font-size: 0.92em;
+      }
+      pre {
+        background: var(--code);
+        padding: 12px 14px;
+        overflow-x: auto;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+        min-width: 560px;
+      }
+      th,
+      td {
+        border: 1px solid var(--line);
+        padding: 7px 10px;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: var(--soft);
+      }
+      figure {
+        margin: 1.2em 0;
+      }
+      figcaption {
+        font:
+          14px system-ui,
+          sans-serif;
+        color: var(--mute);
+      }
+      svg {
+        max-width: 100%;
+        height: auto;
+      }
+      li {
+        margin: 0.5em 0;
+      }
+      :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="Site">
+      <a href="index.html">Home</a
+      ><a href="compression-fundamentals.html">1 Fundamentals</a
+      ><a href="image.html">2 Image</a><a href="video.html">3 Video</a
+      ><a href="audio-compression.html">4 Audio</a><a href="comparison.html">5 Comparison</a
+      ><a href="applications.html">6 Applications</a
+      ><a href="resources.html">Resource library</a>
+    </nav>
+
+    <header>
+      <h1>Audio Compression</h1>
+      <p class="meta">
+        Topic #1: Multimedia Compression &nbsp;|&nbsp; Section 4 of 6<br />
+        Author: <strong>陳皓澤</strong> &nbsp;|&nbsp;
+        Section owner: Student 4, Audio Compression &nbsp;|&nbsp; Group 9
+      </p>
+      <div class="box">
+        <strong>Learning goals.</strong> After this page you can:<br />
+        (1) compute raw uncompressed PCM audio bitrate and file size<br />
+        (2) explain how psychoacoustic masking removes perceptual redundancy in lossy audio<br />
+        (3) distinguish lossless audio codecs (FLAC, ALAC) from lossy codecs (MP3, AAC, Opus)<br />
+        (4) choose an appropriate audio codec and bitrate for music streaming, voice chat, or archiving.
+      </div>
+    </header>
+
+    <main>
+      <h2>1. Core ideas</h2>
+
+      <h3>Why uncompressed digital audio is large</h3>
+      <p>
+        Continuous analog sound waves are digitized via sampling and quantization,
+        typically forming Pulse-Code Modulation (PCM). Uncompressed CD-quality
+        stereo audio uses a <strong>44.1 kHz</strong> sampling rate,
+        <strong>16-bit</strong> sample depth, and <strong>2 channels</strong>,
+        generating a high constant bitrate before compression is applied.
+      </p>
+
+      <h3>Lossless vs. lossy audio compression</h3>
+      <p>
+        <strong>Lossless audio</strong> codecs (such as FLAC and ALAC) use
+        linear prediction and entropy coding to shrink PCM data without losing a
+        single sample, allowing bit-exact reconstruction.<br />
+        <strong>Lossy audio</strong> codecs (such as MP3, AAC, and Opus) apply
+        filterbanks or the Modified Discrete Cosine Transform (MDCT) and discard
+        sound components that human ears are unlikely to perceive, achieving much
+        smaller files at lower bitrates.
+      </p>
+
+      <h3>Psychoacoustic model: perceptual redundancy</h3>
+      <p>
+        Lossy audio compression relies on human auditory perception rather than
+        waveform accuracy alone:
+      </p>
+      <ul>
+        <li>
+          <strong>Audible frequency range:</strong> Healthy young human hearing
+          generally spans roughly <strong>20 Hz to 20 kHz</strong>, with peak
+          sensitivity around the midrange frequencies used in speech and music.
+        </li>
+        <li>
+          <strong>Frequency masking:</strong> A loud sound at one frequency can
+          raise the hearing threshold of nearby frequencies, making softer
+          signals close in frequency inaudible.
+        </li>
+        <li>
+          <strong>Temporal masking:</strong> Soft sounds occurring just before
+          (<em>pre-masking</em>) or shortly after (<em>post-masking</em>) a
+          sudden loud transient can be masked by the stronger signal.
+        </li>
+      </ul>
+
+      <h3>Bitrate and quality trade-offs</h3>
+      <p>
+        Audio compression performance is commonly measured by <strong>bitrate</strong>
+        (kbps) and perceived audio quality. Higher bitrates preserve more
+        harmonic detail and reduce coding artifacts (such as pre-echo or metallic
+        ringing), whereas lower bitrates save bandwidth and storage at the cost
+        of higher perceptual distortion.
+      </p>
+
+      <h2>2. Concept diagram</h2>
+      <figure>
+        <svg
+          viewBox="0 0 720 250"
+          role="img"
+          aria-labelledby="at ad"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <title id="at">Perceptual lossy audio coding and decoding pipeline</title>
+          <desc id="ad">
+            PCM audio splits into a time-frequency transform bank and a
+            psychoacoustic model that sets masking thresholds for quantization,
+            followed by entropy coding, bitstream framing, and inverse steps on
+            the decoder side.
+          </desc>
+          <defs>
+            <marker
+              id="aa"
+              markerWidth="8"
+              markerHeight="8"
+              refX="7"
+              refY="4"
+              orient="auto"
+            >
+              <path d="M0,0 L8,4 L0,8z" fill="#52636a" />
+            </marker>
+          </defs>
+          <g
+            font-family="system-ui,sans-serif"
+            font-size="13"
+            text-anchor="middle"
+          >
+            <rect
+              x="10"
+              y="22"
+              width="105"
+              height="48"
+              rx="6"
+              fill="#e8f1f2"
+              stroke="#0b6e7f"
+            />
+            <text x="62" y="43" fill="#1d2a2f">PCM Audio</text>
+            <text x="62" y="59" fill="#1d2a2f">(44.1kHz / 16b)</text>
+
+            <rect
+              x="145"
+              y="22"
+              width="125"
+              height="48"
+              rx="6"
+              fill="#e8f1f2"
+              stroke="#0b6e7f"
+            />
+            <text x="207" y="43" fill="#1d2a2f">Filterbank /</text>
+            <text x="207" y="59" fill="#1d2a2f">MDCT Transform</text>
+
+            <rect
+              x="145"
+              y="95"
+              width="155"
+              height="44"
+              rx="6"
+              fill="#fdebd3"
+              stroke="#b86a00"
+              stroke-dasharray="5 3"
+            />
+            <text x="222" y="114" fill="#1d2a2f">Psychoacoustic Model</text>
+            <text x="222" y="130" fill="#1d2a2f">(Masking Threshold)</text>
+
+            <rect
+              x="305"
+              y="22"
+              width="125"
+              height="48"
+              rx="6"
+              fill="#fdebd3"
+              stroke="#b86a00"
+              stroke-dasharray="5 3"
+            />
+            <text x="367" y="43" fill="#1d2a2f">Perceptual</text>
+            <text x="367" y="59" fill="#1d2a2f">Quantization</text>
+
+            <rect
+              x="460"
+              y="22"
+              width="110"
+              height="48"
+              rx="6"
+              fill="#e8f1f2"
+              stroke="#0b6e7f"
+            />
+            <text x="515" y="43" fill="#1d2a2f">Entropy</text>
+            <text x="515" y="59" fill="#1d2a2f">Coding</text>
+
+            <rect
+              x="600"
+              y="22"
+              width="110"
+              height="48"
+              rx="6"
+              fill="#d8ead3"
+              stroke="#3b7d2c"
+            />
+            <text x="655" y="43" fill="#1d2a2f">Encoded</text>
+            <text x="655" y="59" fill="#1d2a2f">Bitstream</text>
+
+            <path
+              d="M115 46H143M270 46H303M430 46H458M570 46H598"
+              stroke="#52636a"
+              stroke-width="1.5"
+              marker-end="url(#aa)"
+            />
+            <path
+              d="M115 58 L143 115"
+              stroke="#52636a"
+              stroke-width="1.5"
+              fill="none"
+              marker-end="url(#aa)"
+            />
+            <path
+              d="M300 117 L367 117 L367 72"
+              stroke="#b86a00"
+              stroke-width="1.5"
+              stroke-dasharray="4 3"
+              fill="none"
+              marker-end="url(#aa)"
+            />
+
+            <rect
+              x="10"
+              y="178"
+              width="115"
+              height="48"
+              rx="6"
+              fill="#e8f1f2"
+              stroke="#0b6e7f"
+            />
+            <text x="67" y="199" fill="#1d2a2f">Reconstructed</text>
+            <text x="67" y="215" fill="#1d2a2f">PCM Audio</text>
+
+            <rect
+              x="160"
+              y="178"
+              width="135"
+              height="48"
+              rx="6"
+              fill="#e8f1f2"
+              stroke="#0b6e7f"
+            />
+            <text x="227" y="199" fill="#1d2a2f">Inverse MDCT /</text>
+            <text x="227" y="215" fill="#1d2a2f">Synthesis Filter</text>
+
+            <rect
+              x="330"
+              y="178"
+              width="115"
+              height="48"
+              rx="6"
+              fill="#fdebd3"
+              stroke="#b86a00"
+              stroke-dasharray="5 3"
+            />
+            <text x="387" y="199" fill="#1d2a2f">Dequantization</text>
+            <text x="387" y="215" fill="#1d2a2f">(lossy only)</text>
+
+            <rect
+              x="480"
+              y="178"
+              width="110"
+              height="48"
+              rx="6"
+              fill="#e8f1f2"
+              stroke="#0b6e7f"
+            />
+            <text x="535" y="199" fill="#1d2a2f">Entropy</text>
+            <text x="535" y="215" fill="#1d2a2f">Decoding</text>
+
+            <path
+              d="M655 72V202H592M478 202H447M328 202H297M158 202H127"
+              stroke="#52636a"
+              stroke-width="1.5"
+              fill="none"
+              marker-end="url(#aa)"
+            />
+          </g>
+        </svg>
+        <figcaption>
+          Figure 1. Lossy perceptual audio coding pipeline. Based on standard
+          perceptual audio coding architecture (ISO/IEC 11172-3 / 13818-7).
+        </figcaption>
+      </figure>
+
+      <h2>3. Worked example: bitrate and size calculation</h2>
+      <h3>Uncompressed stereo CD audio (1 minute)</h3>
+      <pre>
+Sample rate : 44,100 samples/sec
+Bit depth   : 16 bits/sample
+Channels    : 2 (stereo)
+
+Raw bitrate = 44,100 * 16 * 2 = 1,411,200 bps = 1,411.2 kbps (~1.41 Mbps)
+1-minute raw size = 1,411,200 * 60 / 8 = 10,584,000 bytes ≈ 10.09 MiB</pre
+      >
+      <p>
+        <strong>Comparison at 1 minute:</strong> A lossless FLAC track at
+        roughly 50–60% of raw size takes about <strong>5.0–6.0 MiB</strong>
+        (ratio ≈ 1.7:1–2.0:1), whereas a <strong>256 kbps</strong> AAC or MP3
+        stream uses <code>256,000 * 60 / 8 = 1,920,000 bytes ≈ 1.83 MiB</code>
+        (ratio ≈ 5.5:1 relative to raw PCM).
+      </p>
+
+      <h2>4. Comparison tables</h2>
+      <h3>Table 1. Common audio compression formats</h3>
+      <div class="scroll">
+        <table>
+          <tr>
+            <th>Format</th>
+            <th>Type</th>
+            <th>Typical Bitrate / Ratio</th>
+            <th>Strengths &amp; Common Use</th>
+          </tr>
+          <tr>
+            <td>WAV / PCM</td>
+            <td>Uncompressed</td>
+            <td>1,411.2 kbps (CD stereo); 1:1</td>
+            <td>Exact samples, zero codec delay; editing, mastering, raw capture</td>
+          </tr>
+          <tr>
+            <td>FLAC / ALAC</td>
+            <td>Lossless</td>
+            <td>~700–1,000 kbps (CD); ~1.4:1–2:1</td>
+            <td>Bit-exact recovery; lossless music libraries and archival storage</td>
+          </tr>
+          <tr>
+            <td>MP3</td>
+            <td>Lossy</td>
+            <td>128–320 kbps; ~4.4:1–11:1</td>
+            <td>Near-universal hardware/browser compatibility; legacy music files</td>
+          </tr>
+          <tr>
+            <td>AAC</td>
+            <td>Lossy</td>
+            <td>128–256 kbps; ~5.5:1–11:1</td>
+            <td>Better efficiency than MP3 at similar bitrates; streaming &amp; mobile</td>
+          </tr>
+          <tr>
+            <td>Opus</td>
+            <td>Lossy</td>
+            <td>~16–64 kbps (voice), ~96–192 kbps (music)</td>
+            <td>Low latency and adaptive bitrate; WebRTC, VoIP, gaming chat, streaming</td>
+          </tr>
+        </table>
+      </div>
+      <p class="meta">
+        Sources: ITU-R BS.1116 / perceptual coding principles; IETF RFC 6716
+        (Opus); ISO/IEC 13818-7 (AAC).
+      </p>
+
+      <h2>5. Real-world applications</h2>
+      <ol>
+        <li>
+          <strong>Music streaming platforms.</strong> Services deliver lossy
+          streams such as AAC or Opus for mobile data efficiency while offering
+          lossless FLAC/ALAC tiers for listeners who want bit-accurate audio.
+        </li>
+        <li>
+          <strong>Real-time voice chat and conferencing.</strong> Applications like
+          Discord, Zoom, and WebRTC favor <strong>Opus</strong> because it
+          adjusts frame size and bitrate dynamically under fluctuating network
+          conditions with very low latency.
+        </li>
+      </ol>
+
+      <h2>6. How this page connects to others</h2>
+      <ul>
+        <li>
+          <strong>Compression Fundamentals</strong> (<a
+            href="compression-fundamentals.html"
+            >Student 1</a
+          >): Introduces entropy, lossless vs. lossy trade-offs, and the
+          rate–distortion curve that governs audio bitrate selection.
+        </li>
+        <li>
+          <strong>Image &amp; Video Compression</strong> (<a href="image.html"
+            >Student 2</a
+          >
+          and <a href="video.html">Student 3</a>): Like visual codecs that
+          remove spatial/temporal redundancy and quantize high-frequency detail,
+          audio codecs combine signal transforms with perceptual thresholds.
+        </li>
+      </ul>
+
+      <h2>7. Curated resources</h2>
+      <ol>
+        <li>
+          <strong>IETF RFC 6716, "Definition of the Opus Audio Codec"</strong>,
+          J.-M. Valin, K. Vos, T. Terriberry. Internet Standard, 2012.
+          <a href="https://www.rfc-editor.org/rfc/rfc6716"
+            >https://www.rfc-editor.org/rfc/rfc6716</a
+          >. <em>Supports:</em> low-delay speech and music coding in Opus.
+          <em>Open it to</em> see how speech and MDCT audio modes are combined.
+        </li>
+        <li>
+          <strong>Xiph.Org FLAC Specification</strong>, Josh Coalson. Technical
+          documentation.
+          <a href="https://xiph.org/flac/format.html"
+            >https://xiph.org/flac/format.html</a
+          >. <em>Supports:</em> lossless audio compression frame structure and
+          linear prediction. <em>Open it to</em> inspect how lossless audio
+          achieves exact reconstruction.
+        </li>
+        <li>
+          <strong>"Perceptual Coding of Digital Audio"</strong>, Ted Painter and
+          Andreas Spanias. Journal paper, <em>Proceedings of the IEEE</em>,
+          2000. DOI:
+          <a href="https://doi.org/10.1109/5.830229"
+            >10.1109/5.830229</a
+          >. <em>Supports:</em> psychoacoustic masking models and filterbank
+          coding. <em>Open it to</em> read a foundational overview of
+          perceptual audio compression.
+        </li>
+      </ol>
+
+      <h2>8. Reflection and verification</h2>
+      <p>
+        <strong>Key learning points:</strong> Audio compression reduces data size
+        either losslessly via prediction and entropy coding (FLAC) or lossily
+        by exploiting human auditory masking thresholds (AAC, Opus, MP3).<br />
+        <strong>Misconception:</strong> "Higher sample rate or bitrate always
+        sounds better regardless of playback gear and source." Beyond human
+        hearing limits or low-bitrate bottlenecks, higher numbers mainly
+        increase file size and bandwidth rather than audible detail.<br />
+        <strong>Verified claim:</strong> Uncompressed 44.1 kHz, 16-bit stereo
+        PCM equals <code>44,100 × 16 × 2 = 1,411,200 bits/s</code> (1,411.2
+        kbps), which is <code>10,584,000 bytes</code> (≈ 10.09 MiB) per minute.
+      </p>
+
+      <h2>9. AI and Source Use</h2>
+      <p>
+        I used AI to help structure the audio compression sections, draft
+        clear technical explanations, and format the HTML layout matching the
+        group template. I reviewed the content, verified the PCM bitrate and
+        file-size math by hand, and checked technical claims against the listed
+        references.
+      </p>
+    </main>
+    <footer>
+      <p class="meta">
+        Part of the Multimedia Compression learning hub.
+        <a href="index.html">Back to homepage</a>
+      </p>
+    </footer>
+  </body>
+</html>
