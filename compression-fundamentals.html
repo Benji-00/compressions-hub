@@ -164,9 +164,9 @@
       </p>
       <div class="box">
         <strong>Learning goals.</strong> After this page you can:<br />
-        (1) name the kinds of redundancy that compressors remove,<br />
-        (2) tell lossless from lossy compression,<br />
-        (3) run a simple run-length and Huffman example by hand, and<br />
+        (1) name the kinds of redundancy that compressors remove<br />
+        (2) tell lossless from lossy compression<br />
+        (3) run a simple run-length and Huffman example by hand<br />
         (4) compute a compression ratio and explain distortion.
       </div>
     </header>
@@ -211,8 +211,8 @@
         5:1).<br />
         Lossy methods also need a measure of distortion, the difference between
         original and reconstruction, commonly the mean squared error, MSE =
-        (1/N) Σ (xᵢ − x̂ᵢ)².
-        <strong>Higher compression usually means more distortion</strong>. this
+        (1/N) Σ (xᵢ − x̂ᵢ)².<br />
+        <strong>Higher compression usually means more distortion</strong>. This
         is the rate–distortion trade-off.
       </p>
 
@@ -627,7 +627,7 @@ Ratio : 10 / 8 => 1.25 : 1</pre
         <strong>Key learning points:</strong> Compression is possible because
         real data contains redundancy, and the lossless limit is set by entropy.
         Lossy coding adds a quantization step and trades quality for size.<br />
-        <strong>Misconception:</strong> "a higher compression ratio is always
+        <strong>Misconception:</strong> "A higher compression ratio is always
         better." It is not, because RLE can enlarge data and lossy methods raise
         distortion as the ratio grows, so the right method depends on the data
         and the task.<br />
