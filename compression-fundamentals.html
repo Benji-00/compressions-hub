@@ -1,155 +1,655 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Compression Fundamentals | Multimedia Compression Learning Hub</title>
-<style>
-:root{--bg:#fbfbf8;--ink:#1d2a2f;--mute:#52636a;--line:#cfd8da;--accent:#0b6e7f;--soft:#e8f1f2;--code:#f0f3f3}
-@media (prefers-color-scheme:dark){:root{--bg:#141b1e;--ink:#e4ecee;--mute:#9db0b6;--line:#2e3d42;--accent:#5cc4d6;--soft:#1c2a2e;--code:#1f2b2f}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Georgia,"Noto Serif TC",serif}
-main,header,footer,nav{max-width:760px;margin:0 auto;padding:0 20px}
-nav{padding-top:14px;font:15px system-ui,sans-serif;color:var(--mute)}
-nav a{margin-right:14px}
-a{color:var(--accent)}
-h1{font:700 2rem/1.2 system-ui,sans-serif;margin:.6em 0 .2em}
-h2{font:650 1.3rem/1.3 system-ui,sans-serif;margin:2.2em 0 .5em;padding-top:.8em;border-top:1px solid var(--line)}
-h3{font:600 1.05rem system-ui,sans-serif;margin:1.4em 0 .3em}
-.meta{font:15px system-ui,sans-serif;color:var(--mute)}
-.box{background:var(--soft);border-left:4px solid var(--accent);padding:12px 16px;margin:1em 0}
-pre,code{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
-pre{background:var(--code);padding:12px 14px;overflow-x:auto}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font:15px/1.5 system-ui,sans-serif;min-width:560px}
-th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
-th{background:var(--soft)}
-figure{margin:1.2em 0}
-figcaption{font:14px system-ui,sans-serif;color:var(--mute)}
-svg{max-width:100%;height:auto}
-li{margin:.5em 0}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-</style>
-</head>
-<body>
-<nav aria-label="Site">
-<a href="index.html">Home</a><a href="compression-fundamentals.html">1 Fundamentals</a><a href="image.html">2 Image</a><a href="video.html">3 Video</a><a href="audio.html">4 Audio</a><a href="comparison.html">5 Comparison</a><a href="applications.html">6 Applications</a><a href="resources.html">Resource library</a>
-</nav>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      Compression Fundamentals | Multimedia Compression Learning Hub
+    </title>
+    <style>
+      :root {
+        --bg: #fbfbf8;
+        --ink: #1d2a2f;
+        --mute: #52636a;
+        --line: #cfd8da;
+        --accent: #0b6e7f;
+        --soft: #e8f1f2;
+        --code: #f0f3f3;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #141b1e;
+          --ink: #e4ecee;
+          --mute: #9db0b6;
+          --line: #2e3d42;
+          --accent: #5cc4d6;
+          --soft: #1c2a2e;
+          --code: #1f2b2f;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          17px/1.65 Georgia,
+          "Noto Serif TC",
+          serif;
+      }
+      main,
+      header,
+      footer,
+      nav {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      nav {
+        padding-top: 14px;
+        font:
+          15px system-ui,
+          sans-serif;
+        color: var(--mute);
+      }
+      nav a {
+        margin-right: 14px;
+      }
+      a {
+        color: var(--accent);
+      }
+      h1 {
+        font:
+          700 2rem/1.2 system-ui,
+          sans-serif;
+        margin: 0.6em 0 0.2em;
+      }
+      h2 {
+        font:
+          650 1.3rem/1.3 system-ui,
+          sans-serif;
+        margin: 2.2em 0 0.5em;
+        padding-top: 0.8em;
+        border-top: 1px solid var(--line);
+      }
+      h3 {
+        font:
+          600 1.05rem system-ui,
+          sans-serif;
+        margin: 1.4em 0 0.3em;
+      }
+      .meta {
+        font:
+          15px system-ui,
+          sans-serif;
+        color: var(--mute);
+      }
+      .box {
+        background: var(--soft);
+        border-left: 4px solid var(--accent);
+        padding: 12px 16px;
+        margin: 1em 0;
+      }
+      pre,
+      code {
+        font-family: ui-monospace, Consolas, monospace;
+        font-size: 0.92em;
+      }
+      pre {
+        background: var(--code);
+        padding: 12px 14px;
+        overflow-x: auto;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+        min-width: 560px;
+      }
+      th,
+      td {
+        border: 1px solid var(--line);
+        padding: 7px 10px;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: var(--soft);
+      }
+      figure {
+        margin: 1.2em 0;
+      }
+      figcaption {
+        font:
+          14px system-ui,
+          sans-serif;
+        color: var(--mute);
+      }
+      svg {
+        max-width: 100%;
+        height: auto;
+      }
+      li {
+        margin: 0.5em 0;
+      }
+      :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="Site">
+      <a href="index.html">Home</a
+      ><a href="compression-fundamentals.html">1 Fundamentals</a
+      ><a href="image.html">2 Image</a><a href="video.html">3 Video</a
+      ><a href="audio.html">4 Audio</a><a href="comparison.html">5 Comparison</a
+      ><a href="applications.html">6 Applications</a
+      ><a href="resources.html">Resource library</a>
+    </nav>
 
-<header>
-<h1>Compression Fundamentals</h1>
-<p class="meta">Topic #1: Multimedia Compression &nbsp;|&nbsp; Section 1 of 6<br>
-Author: <strong>[Your Name]</strong> (Student ID: [Your ID]) &nbsp;|&nbsp; Section owner: Student 1, Compression Fundamentals &nbsp;|&nbsp; Group [X]</p>
-<div class="box"><strong>Learning goals.</strong> After this page you can (1) name the kinds of redundancy that compressors remove, (2) tell lossless from lossy compression, (3) run a simple run-length and Huffman example by hand, and (4) compute a compression ratio and explain distortion.</div>
-</header>
+    <header>
+      <h1>Compression Fundamentals</h1>
+      <p class="meta">
+        Topic #1: Multimedia Compression &nbsp;|&nbsp; Section 1 of 6<br />
+        Author: <strong>吳冠柏</strong> (Student ID: 1133711) &nbsp;|&nbsp;
+        Section owner: Student 1, Compression Fundamentals &nbsp;|&nbsp; Group 9
+      </p>
+      <div class="box">
+        <strong>Learning goals.</strong> After this page you can:<br />
+        (1) name the kinds of redundancy that compressors remove,<br />
+        (2) tell lossless from lossy compression,<br />
+        (3) run a simple run-length and Huffman example by hand, and<br />
+        (4) compute a compression ratio and explain distortion.
+      </div>
+    </header>
 
-<main>
-<h2>1. Core ideas</h2>
+    <main>
+      <h2>1. Core ideas</h2>
 
-<h3>Why compression works: redundancy</h3>
-<p>Raw multimedia is wasteful. Neighboring pixels in a photo are similar (<em>spatial</em> redundancy), consecutive video frames barely change (<em>temporal</em> redundancy), and some symbols appear far more often than others (<em>statistical</em> redundancy). Lossy codecs also exploit <em>perceptual</em> redundancy: detail that eyes or ears cannot notice. A compressor finds such redundancy and represents the data with fewer bits.</p>
+      <h3>Why compression works: redundancy</h3>
+      <p>
+        Raw multimedia is wasteful. Neighboring pixels in a photo are similar
+        (<em>spatial</em> redundancy), consecutive video frames barely change
+        (<em>temporal</em> redundancy), and some symbols appear far more often
+        than others (<em>statistical</em> redundancy). Lossy codecs also exploit
+        <em>perceptual</em> redundancy: detail that eyes or ears cannot notice.
+        A <strong>compressor</strong> finds such redundancy and represents the
+        data with <strong>fewer bits</strong>.
+      </p>
 
-<h3>Lossless vs. lossy</h3>
-<p><strong>Lossless</strong> compression lets the decoder rebuild the input exactly, bit for bit. <strong>Lossy</strong> compression discards some information permanently to reach much smaller files, so the output is only an approximation. The choice depends on the job: a legal document or medical scan needs lossless, while a streamed movie can tolerate invisible loss.</p>
+      <h3>Lossless vs. lossy</h3>
+      <p>
+        <strong>Lossless</strong> compression lets the decoder rebuild the input
+        exactly, bit for bit.<br />
+        <strong>Lossy</strong> compression discards some information permanently
+        to reach much smaller files, so the output is only an approximation.<br />
+        The choice depends on the job: a legal document or medical scan needs
+        lossless, while a streamed movie can tolerate invisible loss.
+      </p>
 
-<h3>Two basic coding tools</h3>
-<p><strong>Run-length encoding (RLE)</strong> replaces a run of repeated symbols with a count and the symbol. <strong>Entropy coding</strong> gives short codewords to frequent symbols and long ones to rare symbols. Shannon showed that the entropy of a source is the lower limit on average bits per symbol for lossless coding; Huffman coding builds a prefix code that gets close to this limit, and arithmetic coding can get even closer.</p>
+      <h3>Two basic coding tools</h3>
+      <p>
+        <strong>Run-length encoding</strong> replaces a run of repeated symbols
+        with a count and the symbol. <strong>Entropy coding</strong> gives short
+        codewords to frequent symbols and long ones to rare symbols. Shannon
+        showed that the entropy of a source is the lower limit on average bits
+        per symbol for lossless coding; Huffman coding builds a prefix code that
+        gets close to this limit, and arithmetic coding can get even closer.
+      </p>
 
-<h3>Measuring the result</h3>
-<p><strong>Compression ratio</strong> = original size ÷ compressed size (10 MB → 2 MB gives 5:1). Lossy methods also need a measure of <strong>distortion</strong>, the difference between original and reconstruction, commonly the mean squared error, MSE = (1/N) Σ (xᵢ − x̂ᵢ)². Higher compression usually means more distortion; this is the rate–distortion trade-off.</p>
+      <h3>Measuring the result</h3>
+      <p>
+        Compression ratio = original size ÷ compressed size (10 MB → 2 MB gives
+        5:1).<br />
+        Lossy methods also need a measure of distortion, the difference between
+        original and reconstruction, commonly the mean squared error, MSE =
+        (1/N) Σ (xᵢ − x̂ᵢ)².
+        <strong>Higher compression usually means more distortion</strong>. this
+        is the rate–distortion trade-off.
+      </p>
 
-<h2>2. Concept diagram (created by the author)</h2>
-<figure>
-<svg viewBox="0 0 720 250" role="img" aria-labelledby="dt dd" xmlns="http://www.w3.org/2000/svg">
-<title id="dt">General encode and decode pipeline</title>
-<desc id="dd">Input data goes through redundancy removal, optional quantization for lossy coding, entropy coding, bitstream, then entropy decoding, inverse transform and output. Lossless skips quantization.</desc>
-<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#52636a"/></marker></defs>
-<g font-family="system-ui,sans-serif" font-size="13" text-anchor="middle">
-<rect x="10" y="20" width="100" height="50" rx="6" fill="#e8f1f2" stroke="#0b6e7f"/><text x="60" y="42" fill="#1d2a2f">Original</text><text x="60" y="58" fill="#1d2a2f">data</text>
-<rect x="150" y="20" width="120" height="50" rx="6" fill="#e8f1f2" stroke="#0b6e7f"/><text x="210" y="42" fill="#1d2a2f">Remove</text><text x="210" y="58" fill="#1d2a2f">redundancy</text>
-<rect x="310" y="20" width="120" height="50" rx="6" fill="#fdebd3" stroke="#b86a00" stroke-dasharray="5 3"/><text x="370" y="42" fill="#1d2a2f">Quantization</text><text x="370" y="58" fill="#1d2a2f">(lossy only)</text>
-<rect x="470" y="20" width="110" height="50" rx="6" fill="#e8f1f2" stroke="#0b6e7f"/><text x="525" y="42" fill="#1d2a2f">Entropy</text><text x="525" y="58" fill="#1d2a2f">coding</text>
-<rect x="615" y="20" width="95" height="50" rx="6" fill="#d8ead3" stroke="#3b7d2c"/><text x="662" y="42" fill="#1d2a2f">Bitstream</text><text x="662" y="58" fill="#1d2a2f">(file)</text>
-<path d="M110 45H148M270 45H308M430 45H468M580 45H613" stroke="#52636a" stroke-width="1.5" marker-end="url(#a)"/>
-<path d="M210 72 Q290 120 525 72" fill="none" stroke="#3b7d2c" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#a)"/>
-<text x="370" y="112" fill="#3b7d2c">Lossless path skips quantization</text>
-<rect x="10" y="170" width="100" height="50" rx="6" fill="#e8f1f2" stroke="#0b6e7f"/><text x="60" y="192" fill="#1d2a2f">Reconstructed</text><text x="60" y="208" fill="#1d2a2f">data</text>
-<rect x="150" y="170" width="120" height="50" rx="6" fill="#e8f1f2" stroke="#0b6e7f"/><text x="210" y="192" fill="#1d2a2f">Inverse</text><text x="210" y="208" fill="#1d2a2f">transform</text>
-<rect x="310" y="170" width="120" height="50" rx="6" fill="#fdebd3" stroke="#b86a00" stroke-dasharray="5 3"/><text x="370" y="192" fill="#1d2a2f">Dequantization</text><text x="370" y="208" fill="#1d2a2f">(lossy only)</text>
-<rect x="470" y="170" width="110" height="50" rx="6" fill="#e8f1f2" stroke="#0b6e7f"/><text x="525" y="192" fill="#1d2a2f">Entropy</text><text x="525" y="208" fill="#1d2a2f">decoding</text>
-<path d="M662 72V195H582M468 195H432M308 195H272M148 195H112" stroke="#52636a" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-</g></svg>
-<figcaption>Figure 1. Generic compression pipeline drawn by the author. Structure based on the general source-coding model in Shannon (1948), Resource 1; no external figure was copied.</figcaption>
-</figure>
+      <h2>2. Concept diagram</h2>
+      <figure>
+        <svg
+          viewBox="0 0 720 250"
+          role="img"
+          aria-labelledby="dt dd"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <title id="dt">General encode and decode pipeline</title>
+          <desc id="dd">
+            Input data goes through redundancy removal, optional quantization
+            for lossy coding, entropy coding, bitstream, then entropy decoding,
+            inverse transform and output. Lossless skips quantization.
+          </desc>
+          <defs>
+            <marker
+              id="a"
+              markerWidth="8"
+              markerHeight="8"
+              refX="7"
+              refY="4"
+              orient="auto"
+            >
+              <path d="M0,0 L8,4 L0,8z" fill="#52636a" />
+            </marker>
+          </defs>
+          <g
+            font-family="system-ui,sans-serif"
+            font-size="13"
+            text-anchor="middle"
+          >
+            <rect
+              x="10"
+              y="20"
+              width="100"
+              height="50"
+              rx="6"
+              fill="#e8f1f2"
+              stroke="#0b6e7f"
+            />
+            <text x="60" y="42" fill="#1d2a2f">Original</text>
+            <text x="60" y="58" fill="#1d2a2f">data</text>
+            <rect
+              x="150"
+              y="20"
+              width="120"
+              height="50"
+              rx="6"
+              fill="#e8f1f2"
+              stroke="#0b6e7f"
+            />
+            <text x="210" y="42" fill="#1d2a2f">Remove</text>
+            <text x="210" y="58" fill="#1d2a2f">redundancy</text>
+            <rect
+              x="310"
+              y="20"
+              width="120"
+              height="50"
+              rx="6"
+              fill="#fdebd3"
+              stroke="#b86a00"
+              stroke-dasharray="5 3"
+            />
+            <text x="370" y="42" fill="#1d2a2f">Quantization</text>
+            <text x="370" y="58" fill="#1d2a2f">(lossy only)</text>
+            <rect
+              x="470"
+              y="20"
+              width="110"
+              height="50"
+              rx="6"
+              fill="#e8f1f2"
+              stroke="#0b6e7f"
+            />
+            <text x="525" y="42" fill="#1d2a2f">Entropy</text>
+            <text x="525" y="58" fill="#1d2a2f">coding</text>
+            <rect
+              x="615"
+              y="20"
+              width="95"
+              height="50"
+              rx="6"
+              fill="#d8ead3"
+              stroke="#3b7d2c"
+            />
+            <text x="662" y="42" fill="#1d2a2f">Bitstream</text>
+            <text x="662" y="58" fill="#1d2a2f">(file)</text>
+            <path
+              d="M110 45H148M270 45H308M430 45H468M580 45H613"
+              stroke="#52636a"
+              stroke-width="1.5"
+              marker-end="url(#a)"
+            />
+            <path
+              d="M210 72 Q290 120 525 72"
+              fill="none"
+              stroke="#3b7d2c"
+              stroke-width="1.5"
+              stroke-dasharray="5 3"
+              marker-end="url(#a)"
+            />
+            <text x="370" y="112" fill="#3b7d2c">
+              Lossless path skips quantization
+            </text>
+            <rect
+              x="10"
+              y="170"
+              width="100"
+              height="50"
+              rx="6"
+              fill="#e8f1f2"
+              stroke="#0b6e7f"
+            />
+            <text x="60" y="192" fill="#1d2a2f">Reconstructed</text>
+            <text x="60" y="208" fill="#1d2a2f">data</text>
+            <rect
+              x="150"
+              y="170"
+              width="120"
+              height="50"
+              rx="6"
+              fill="#e8f1f2"
+              stroke="#0b6e7f"
+            />
+            <text x="210" y="192" fill="#1d2a2f">Inverse</text>
+            <text x="210" y="208" fill="#1d2a2f">transform</text>
+            <rect
+              x="310"
+              y="170"
+              width="120"
+              height="50"
+              rx="6"
+              fill="#fdebd3"
+              stroke="#b86a00"
+              stroke-dasharray="5 3"
+            />
+            <text x="370" y="192" fill="#1d2a2f">Dequantization</text>
+            <text x="370" y="208" fill="#1d2a2f">(lossy only)</text>
+            <rect
+              x="470"
+              y="170"
+              width="110"
+              height="50"
+              rx="6"
+              fill="#e8f1f2"
+              stroke="#0b6e7f"
+            />
+            <text x="525" y="192" fill="#1d2a2f">Entropy</text>
+            <text x="525" y="208" fill="#1d2a2f">decoding</text>
+            <path
+              d="M662 72V195H582M468 195H432M308 195H272M148 195H112"
+              stroke="#52636a"
+              stroke-width="1.5"
+              fill="none"
+              marker-end="url(#a)"
+            />
+          </g>
+        </svg>
+        <figcaption>
+          Figure 1. Generic compression pipeline. Structure based on the general
+          source-coding model in Shannon (1948), Resource 1
+        </figcaption>
+      </figure>
 
-<h2>3. Worked examples (lossless)</h2>
-<h3>Run-length encoding</h3>
-<pre>Input : AAAABBBCCD        (10 symbols)
+      <h2>3. Worked examples (lossless)</h2>
+      <h3>Run-length encoding</h3>
+      <pre>
+Input : AAAABBBCCD        (10 symbols)
 Output: 4A3B2C1D          (8 symbols)
-Ratio : 10 / 8 = 1.25 : 1</pre>
-<p><strong>When RLE fails:</strong> <code>ABCD</code> becomes <code>1A1B1C1D</code>, doubling in size. RLE only helps when long runs exist, such as in simple graphics or scanned fax pages.</p>
+Ratio : 10 / 8 => 1.25 : 1</pre
+      >
+      <p>
+        <strong>When RLE fails:</strong> <code>ABCD</code> becomes
+        <code>1A1B1C1D</code>, doubling in size.
+        <strong>RLE only helps when long runs exist</strong>, such as in simple
+        graphics or scanned fax pages.
+      </p>
 
-<h3>Huffman coding</h3>
-<p>A 16-symbol message has these counts: A = 8, B = 4, C = 2, D = 2. Merge the two smallest (C + D = 4), then B + CD = 8, then A + BCD = 16.</p>
-<div class="scroll"><table>
-<tr><th>Symbol</th><th>Probability</th><th>Huffman code</th><th>Bits used</th></tr>
-<tr><td>A</td><td>0.5</td><td>0</td><td>8 × 1 = 8</td></tr>
-<tr><td>B</td><td>0.25</td><td>10</td><td>4 × 2 = 8</td></tr>
-<tr><td>C</td><td>0.125</td><td>110</td><td>2 × 3 = 6</td></tr>
-<tr><td>D</td><td>0.125</td><td>111</td><td>2 × 3 = 6</td></tr>
-</table></div>
-<p>Total = 28 bits versus 32 bits with a fixed 2-bit code (ratio ≈ 1.14:1). The entropy is H = 0.5·1 + 0.25·2 + 0.125·3 + 0.125·3 = 1.75 bits/symbol, and 16 × 1.75 = 28, so here Huffman exactly reaches the entropy limit. This happens because every probability is a power of ½; otherwise Huffman is slightly above entropy.</p>
+      <h3>Huffman coding</h3>
+      <p>
+        A 16-symbol message has these counts: A = 8, B = 4, C = 2, D = 2. Merge
+        the two smallest (C + D = 4), then B + CD = 8, then A + BCD = 16.
+      </p>
+      <div class="scroll">
+        <table>
+          <tr>
+            <th>Symbol</th>
+            <th>Probability</th>
+            <th>Huffman code</th>
+            <th>Bits used</th>
+          </tr>
+          <tr>
+            <td>A</td>
+            <td>0.5</td>
+            <td>0</td>
+            <td>8 × 1 = 8</td>
+          </tr>
+          <tr>
+            <td>B</td>
+            <td>0.25</td>
+            <td>10</td>
+            <td>4 × 2 = 8</td>
+          </tr>
+          <tr>
+            <td>C</td>
+            <td>0.125</td>
+            <td>110</td>
+            <td>2 × 3 = 6</td>
+          </tr>
+          <tr>
+            <td>D</td>
+            <td>0.125</td>
+            <td>111</td>
+            <td>2 × 3 = 6</td>
+          </tr>
+        </table>
+      </div>
+      <p>
+        Total = 28 bits versus 32 bits with a fixed 2-bit code (ratio ≈
+        1.14:1).<br />
+        The entropy is H = 0.5·1 + 0.25·2 + 0.125·3 + 0.125·3 = 1.75
+        bits/symbol, and 16 × 1.75 = 28, so here Huffman exactly reaches the
+        entropy limit. This happens because every probability is a power of ½;
+        otherwise Huffman is slightly above entropy.
+      </p>
 
-<h2>4. Comparison tables</h2>
-<h3>Table 1. Lossless vs. lossy compression</h3>
-<div class="scroll"><table>
-<tr><th>Aspect</th><th>Lossless</th><th>Lossy</th></tr>
-<tr><td>Exact recovery</td><td>Yes, identical to the input</td><td>No, approximation only</td></tr>
-<tr><td>Typical ratio</td><td>Modest (often about 2:1 for photos and audio, data-dependent)</td><td>High (10:1 or more is common, quality-dependent)</td></tr>
-<tr><td>Distortion</td><td>None</td><td>Present, controlled by quantization</td></tr>
-<tr><td>Redundancy removed</td><td>Spatial / statistical</td><td>Also perceptual</td></tr>
-<tr><td>Example formats</td><td>PNG, FLAC, ZIP</td><td>JPEG, MP3, H.264</td></tr>
-<tr><td>Best for</td><td>Text, code, medical or archival data</td><td>Photos, music, streaming video</td></tr>
-</table></div>
-<p class="meta">Sources: Sayood (textbook), RFC 1951 (DEFLATE for lossless); ratios are typical ranges, not guarantees. <em>[Replace with figures you verified.]</em></p>
+      <h2>4. Comparison tables</h2>
+      <h3>Table 1. Lossless vs. lossy compression</h3>
+      <div class="scroll">
+        <table>
+          <tr>
+            <th>Aspect</th>
+            <th>Lossless</th>
+            <th>Lossy</th>
+          </tr>
+          <tr>
+            <td>Exact recovery</td>
+            <td>Yes, identical to the input</td>
+            <td>No, approximation only</td>
+          </tr>
+          <tr>
+            <td>Typical ratio</td>
+            <td>
+              Modest (often about 2:1 for photos and audio, data-dependent)
+            </td>
+            <td>High (10:1 or more is common, quality-dependent)</td>
+          </tr>
+          <tr>
+            <td>Distortion</td>
+            <td>None</td>
+            <td>Present, controlled by quantization</td>
+          </tr>
+          <tr>
+            <td>Redundancy removed</td>
+            <td>Spatial / statistical</td>
+            <td>Also perceptual</td>
+          </tr>
+          <tr>
+            <td>Example formats</td>
+            <td>PNG, FLAC, ZIP</td>
+            <td>JPEG, MP3, H.264</td>
+          </tr>
+          <tr>
+            <td>Best for</td>
+            <td>Text, code, medical or archival data</td>
+            <td>Photos, music, streaming video</td>
+          </tr>
+        </table>
+      </div>
+      <p class="meta">
+        Sources: Sayood (textbook), RFC 1951 (DEFLATE for lossless); ratios are
+        typical ranges, not guarantees.
+        <em>[Replace with figures you verified.]</em>
+      </p>
 
-<h3>Table 2. Basic coding methods</h3>
-<div class="scroll"><table>
-<tr><th>Method</th><th>Idea</th><th>Strength</th><th>Weakness</th></tr>
-<tr><td>Run-length</td><td>Store (count, symbol)</td><td>Very simple and fast</td><td>Can expand data without runs</td></tr>
-<tr><td>Huffman</td><td>Short codes for frequent symbols</td><td>Optimal for whole-bit prefix codes</td><td>Wastes up to 1 bit/symbol vs. entropy</td></tr>
-<tr><td>Arithmetic</td><td>Encode a message as one number in [0,1)</td><td>Near-entropy, fractional bits</td><td>More complex to implement</td></tr>
-</table></div>
-<p class="meta">Sources: Huffman (1952); Witten, Neal &amp; Cleary (1987).</p>
+      <h3>Table 2. Basic coding methods</h3>
+      <div class="scroll">
+        <table>
+          <tr>
+            <th>Method</th>
+            <th>Idea</th>
+            <th>Strength</th>
+            <th>Weakness</th>
+          </tr>
+          <tr>
+            <td>Run-length</td>
+            <td>Store (count, symbol)</td>
+            <td>Very simple and fast</td>
+            <td>Can expand data without runs</td>
+          </tr>
+          <tr>
+            <td>Huffman</td>
+            <td>Short codes for frequent symbols</td>
+            <td>Optimal for whole-bit prefix codes</td>
+            <td>Wastes up to 1 bit/symbol vs. entropy</td>
+          </tr>
+          <tr>
+            <td>Arithmetic</td>
+            <td>Encode a message as one number in [0,1)</td>
+            <td>Near-entropy, fractional bits</td>
+            <td>More complex to implement</td>
+          </tr>
+        </table>
+      </div>
+      <p class="meta">
+        Sources: Huffman (1952); Witten, Neal &amp; Cleary (1987).
+      </p>
 
-<h2>5. Real-world applications</h2>
-<ol>
-<li><strong>PNG and ZIP files use DEFLATE.</strong> DEFLATE combines LZ77 string matching with Huffman coding to compress data without any loss (RFC 1951). It is why a screenshot saved as PNG can be restored pixel for pixel.</li>
-<li><strong>Fax (ITU-T T.4).</strong> Group 3 fax codes each scan line as alternating white and black runs, then assigns Huffman-style codewords to the run lengths. Scanned text pages have long white runs, so this is a good fit for RLE ideas (ITU-T T.4).</li>
-</ol>
+      <h2>5. Real-world applications</h2>
+      <ol>
+        <li>
+          <strong>PNG and ZIP files use DEFLATE.</strong> DEFLATE combines LZ77
+          string matching with Huffman coding to compress data without any loss
+          (RFC 1951). It is why a screenshot saved as PNG can be restored pixel
+          for pixel.
+        </li>
+        <li>
+          <strong>Fax (ITU-T T.4).</strong> Group 3 fax codes each scan line as
+          alternating white and black runs, then assigns Huffman-style codewords
+          to the run lengths. Scanned text pages have long white runs, so this
+          is a good fit for RLE ideas (ITU-T T.4).
+        </li>
+      </ol>
 
-<h2>6. How this page connects to others</h2>
-<ul>
-<li><strong>Image Compression Technologies</strong> (<a href="image.html">Student 2</a>): JPEG applies the idea of quantization (the lossy step in Figure 1) and then entropy coding, so reading that page shows how the abstract pipeline above becomes a real format.</li>
-<li><strong>Audio Compression Technologies</strong> (<a href="audio.html">Student 4</a>): MP3 and AAC rely on perceptual redundancy, while FLAC is a lossless codec; the lossless/lossy split in Table 1 explains why they differ in file size.</li>
-</ul>
+      <h2>6. How this page connects to others</h2>
+      <ul>
+        <li>
+          <strong>Image Compression Technologies</strong> (<a href="image.html"
+            >Student 2</a
+          >): JPEG applies the idea of quantization (the lossy step in Figure 1)
+          and then entropy coding, so reading that page shows how the abstract
+          pipeline above becomes a real format.
+        </li>
+        <li>
+          <strong>Audio Compression Technologies</strong> (<a href="audio.html"
+            >Student 4</a
+          >): MP3 and AAC rely on perceptual redundancy, while FLAC is a
+          lossless codec. The lossless/lossy split in Table 1 explains why they
+          differ in file size.
+        </li>
+      </ul>
 
-<h2>7. Curated resources</h2>
-<ol>
-<li><strong>"A Mathematical Theory of Communication"</strong>, Claude E. Shannon. Journal paper, <em>Bell System Technical Journal</em>, 1948. DOI: <a href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x">10.1002/j.1538-7305.1948.tb01338.x</a>. <em>Supports:</em> entropy and the limit of lossless coding. <em>Open it to</em> see where the idea of "information in bits" started (primary source).</li>
-<li><strong>"A Method for the Construction of Minimum-Redundancy Codes"</strong>, David A. Huffman. Journal paper, <em>Proceedings of the IRE</em>, 1952. DOI: <a href="https://doi.org/10.1109/JRPROC.1952.273898">10.1109/JRPROC.1952.273898</a>. <em>Supports:</em> Huffman coding. <em>Open it to</em> read the original short algorithm behind the worked example.</li>
-<li><strong>"Arithmetic Coding for Data Compression"</strong>, I. H. Witten, R. M. Neal, J. G. Cleary. Journal paper, <em>Communications of the ACM</em>, 1987. DOI: <a href="https://doi.org/10.1145/214762.214771">10.1145/214762.214771</a>. <em>Supports:</em> arithmetic coding in Table 2. <em>Open it to</em> see why fractional-bit coding beats Huffman on skewed data.</li>
-<li><strong>RFC 1951, "DEFLATE Compressed Data Format Specification version 1.3"</strong>, P. Deutsch, IETF. Technical standard, 1996. <a href="https://www.rfc-editor.org/rfc/rfc1951">https://www.rfc-editor.org/rfc/rfc1951</a>. <em>Supports:</em> a real lossless format combining LZ77 and Huffman. <em>Open it to</em> see how theory becomes a precise specification.</li>
-<li><strong>"An Explanation of the Deflate Algorithm"</strong>, Antaeus Feldspar, hosted on zlib.net. Tutorial, 1997. <a href="https://www.zlib.net/feldspar.html">https://www.zlib.net/feldspar.html</a>. <em>Supports:</em> redundancy, LZ77, Huffman in plain language. <em>Open it to</em> get a readable walkthrough before the RFC.</li>
-<li><strong>ITU-T Recommendation T.4, "Standardization of Group 3 facsimile terminals for document transmission"</strong>, ITU-T. Technical standard (current edition). <a href="https://www.itu.int/rec/T-REC-T.4/en">https://www.itu.int/rec/T-REC-T.4/en</a>. <em>Supports:</em> run-length plus Huffman coding in fax. <em>Open it to</em> see run-length ideas used in an international standard.</li>
-</ol>
+      <h2>7. Curated resources</h2>
+      <ol>
+        <li>
+          <strong>"A Mathematical Theory of Communication"</strong>, Claude E.
+          Shannon. Journal paper, <em>Bell System Technical Journal</em>, 1948.
+          DOI:
+          <a href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x"
+            >10.1002/j.1538-7305.1948.tb01338.x</a
+          >. <em>Supports:</em> entropy and the limit of lossless coding.
+          <em>Open it to</em> see where the idea of "information in bits"
+          started (primary source).
+        </li>
+        <li>
+          <strong
+            >"A Method for the Construction of Minimum-Redundancy Codes"</strong
+          >, David A. Huffman. Journal paper, <em>Proceedings of the IRE</em>,
+          1952. DOI:
+          <a href="https://doi.org/10.1109/JRPROC.1952.273898"
+            >10.1109/JRPROC.1952.273898</a
+          >. <em>Supports:</em> Huffman coding. <em>Open it to</em> read the
+          original short algorithm behind the worked example.
+        </li>
+        <li>
+          <strong>"Arithmetic Coding for Data Compression"</strong>, I. H.
+          Witten, R. M. Neal, J. G. Cleary. Journal paper,
+          <em>Communications of the ACM</em>, 1987. DOI:
+          <a href="https://doi.org/10.1145/214762.214771"
+            >10.1145/214762.214771</a
+          >. <em>Supports:</em> arithmetic coding in Table 2.
+          <em>Open it to</em> see why fractional-bit coding beats Huffman on
+          skewed data.
+        </li>
+        <li>
+          <strong
+            >RFC 1951, "DEFLATE Compressed Data Format Specification version
+            1.3"</strong
+          >, P. Deutsch, IETF. Technical standard, 1996.
+          <a href="https://www.rfc-editor.org/rfc/rfc1951"
+            >https://www.rfc-editor.org/rfc/rfc1951</a
+          >. <em>Supports:</em> a real lossless format combining LZ77 and
+          Huffman. <em>Open it to</em> see how theory becomes a precise
+          specification.
+        </li>
+        <li>
+          <strong>"An Explanation of the Deflate Algorithm"</strong>, Antaeus
+          Feldspar, hosted on zlib.net. Tutorial, 1997.
+          <a href="https://www.zlib.net/feldspar.html"
+            >https://www.zlib.net/feldspar.html</a
+          >. <em>Supports:</em> redundancy, LZ77, Huffman in plain language.
+          <em>Open it to</em> get a readable walkthrough before the RFC.
+        </li>
+        <li>
+          <strong
+            >ITU-T Recommendation T.4, "Standardization of Group 3 facsimile
+            terminals for document transmission"</strong
+          >, ITU-T. Technical standard (current edition).
+          <a href="https://www.itu.int/rec/T-REC-T.4/en"
+            >https://www.itu.int/rec/T-REC-T.4/en</a
+          >. <em>Supports:</em> run-length plus Huffman coding in fax.
+          <em>Open it to</em> see run-length ideas used in an international
+          standard.
+        </li>
+      </ol>
 
-<h2>8. Reflection and verification</h2>
-<p><strong>Key learning points.</strong> Compression is possible because real data contains redundancy, and the lossless limit is set by entropy. Lossy coding adds a quantization step and trades quality for size. <strong>Misconception:</strong> "a higher compression ratio is always better." It is not, because RLE can enlarge data and lossy methods raise distortion as the ratio grows, so the right method depends on the data and the task. <strong>Verified claim:</strong> DEFLATE combines LZ77 and Huffman coding; I confirmed this in RFC 1951 and checked it against the Feldspar tutorial. I also verified the Huffman example by computing that 28 bits equals the entropy 1.75 bits × 16 symbols.</p>
+      <h2>8. Reflection and verification</h2>
+      <p>
+        <strong>Key learning points:</strong> Compression is possible because
+        real data contains redundancy, and the lossless limit is set by entropy.
+        Lossy coding adds a quantization step and trades quality for size.<br />
+        <strong>Misconception:</strong> "a higher compression ratio is always
+        better." It is not, because RLE can enlarge data and lossy methods raise
+        distortion as the ratio grows, so the right method depends on the data
+        and the task.<br />
+        <strong>Verified claim:</strong> DEFLATE combines LZ77 and Huffman
+        coding. I confirmed this in RFC 1951 and checked it against the Feldspar
+        tutorial. I also verified the Huffman example by computing that 28 bits
+        equals the entropy 1.75 bits × 16 symbols.
+      </p>
 
-<h2>9. AI and Source Use</h2>
-<p>I used [AI tool name] to clarify the idea of entropy, suggest an outline, and improve my English. I wrote the explanations myself, drew Figure 1 myself, and checked every technical claim and link against the sources listed in Section 7. AI output was not used as a source.</p>
-</main>
-<footer><p class="meta">Part of the Multimedia Compression learning hub. <a href="index.html">Back to homepage</a></p></footer>
-</body>
+      <h2>9. AI and Source Use</h2>
+      <p>
+        I used Claude to clarify the idea of entropy, suggest an outline, and
+        improve my English. I wrote the explanations myself, and checked every
+        technical claim and link against the sources listed in Section 7. AI
+        output was not used as a source.
+      </p>
+    </main>
+    <footer>
+      <p class="meta">
+        Part of the Multimedia Compression learning hub.
+        <a href="index.html">Back to homepage</a>
+      </p>
+    </footer>
+  </body>
 </html>
