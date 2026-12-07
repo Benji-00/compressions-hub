@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      Video Compression Technologies | Multimedia Compression Learning Hub
+    </title>
+    <style>
+      :root {
+        --bg: #fbfbf8;
+        --ink: #1d2a2f;
+        --mute: #52636a;
+        --line: #cfd8da;
+        --accent: #0b6e7f;
+        --soft: #e8f1f2;
+        --code: #f0f3f3;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #141b1e;
+          --ink: #e4ecee;
+          --mute: #9db0b6;
+          --line: #2e3d42;
+          --accent: #5cc4d6;
+          --soft: #1c2a2e;
+          --code: #1f2b2f;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          17px/1.65 Georgia,
+          "Noto Serif TC",
+          serif;
+      }
+      main,
+      header,
+      footer,
+      nav {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      nav {
+        padding-top: 14px;
+        font:
+          15px system-ui,
+          sans-serif;
+        color: var(--mute);
+      }
+      nav a {
+        margin-right: 14px;
+      }
+      a {
+        color: var(--accent);
+      }
+      h1 {
+        font:
+          700 2rem/1.2 system-ui,
+          sans-serif;
+        margin: 0.6em 0 0.2em;
+      }
+      h2 {
+        font:
+          650 1.3rem/1.3 system-ui,
+          sans-serif;
+        margin: 2.2em 0 0.5em;
+        padding-top: 0.8em;
+        border-top: 1px solid var(--line);
+      }
+      h3 {
+        font:
+          600 1.05rem system-ui,
+          sans-serif;
+        margin: 1.4em 0 0.3em;
+      }
+      .meta {
+        font:
+          15px system-ui,
+          sans-serif;
+        color: var(--mute);
+      }
+      .box {
+        background: var(--soft);
+        border-left: 4px solid var(--accent);
+        padding: 12px 16px;
+        margin: 1em 0;
+      }
+      pre,
+      code {
+        font-family: ui-monospace, Consolas, monospace;
+        font-size: 0.92em;
+      }
+      pre {
+        background: var(--code);
+        padding: 12px 14px;
+        overflow-x: auto;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+        min-width: 560px;
+      }
+      th,
+      td {
+        border: 1px solid var(--line);
+        padding: 7px 10px;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: var(--soft);
+      }
+      figure {
+        margin: 1.2em 0;
+      }
+      figure img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        border: 1px solid var(--line);
+        background: #ffffff;
+        padding: 8px;
+      }
+      figcaption {
+        font:
+          14px system-ui,
+          sans-serif;
+        color: var(--mute);
+        margin-top: 6px;
+      }
+      svg {
+        max-width: 100%;
+        height: auto;
+      }
+      li {
+        margin: 0.5em 0;
+      }
+      :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="Site">
+      <a href="index.html">Home</a
+      ><a href="compression-fundamentals.html">1 Fundamentals</a
+      ><a href="image.html">2 Image</a><a href="video.html">3 Video</a
+      ><a href="audio.html">4 Audio</a><a href="comparison.html">5 Comparison</a
+      ><a href="applications.html">6 Applications</a
+      ><a href="resources.html">Resource library</a>
+    </nav>
+
+    <header>
+      <h1>Video Compression Technologies</h1>
+      <p class="meta">
+        Topic #1: Multimedia Compression &nbsp;|&nbsp; Section 3 of 6<br />
+        Author: <strong>吳建翰</strong> (Student ID: 1133708)
+        &nbsp;|&nbsp; Section owner: Student 3, Video Compression Technologies
+        &nbsp;|&nbsp; Group 9
+      </p>
+      <div class="box">
+        <strong>Learning goals.</strong> After this page you can:<br />
+        (1) distinguish spatial redundancy from temporal redundancy<br />
+        (2) explain inter-frame prediction and I-, P-, and B-frames<br />
+        (3) trace the video coding workflow from raw frames to bitstream<br />
+        (4) compare H.264, H.265, and AV1 on efficiency and complexity.
+      </div>
+    </header>
+
+    <main>
+      <h2>1. Core Concepts &amp; Principles</h2>
+      <p>
+        Video files contain significant amounts of "spatial redundancy" and
+        "temporal redundancy." Since these represent repetitive information,
+        they must be compressed or removed to produce a video file that is both
+        compact in size and high in quality.
+      </p>
+      <p>
+        Modern video codecs—mechanisms akin to algorithms—address this by
+        employing a technique known as "inter-frame prediction" to eliminate
+        redundancy between individual frames.
+      </p>
+      <p>
+        The underlying logic involves the encoder performing "motion estimation"
+        and "motion compensation." These steps identify displacement vectors and
+        the differences (residuals) between frames. Subsequently, through
+        processes such as transformation, the data is compressed.
+      </p>
+      <p>
+        In video streaming, frames are generally categorized into three types:
+      </p>
+      <ul>
+        <li>
+          <strong>I-frames (key frames)</strong>, which can be decoded
+          independently
+        </li>
+        <li>
+          <strong>P-frames (predicted frames)</strong>, which reference
+          preceding frames
+        </li>
+        <li>
+          <strong>B-frames (bi-directional predicted frames)</strong>, which
+          reference both preceding and subsequent frames.
+        </li>
+        <li>P-frames and B-frames are typically used in conjunction.</li>
+      </ul>
+      <p>
+        By adjusting the frame structure and target bitrate, standards such as
+        H.264, H.265, and AV1 can maintain video quality even within the
+        constraints of limited bandwidth.
+      </p>
+
+      <h2>2. Video Coding Workflow &amp; Frame Structure</h2>
+      <figure>
+        <img
+          src="images/video-coding-diagram.png"
+          alt="Video coding workflow showing Raw Video Frames going through Frame Type Selection into I-frame (Intra Prediction) and P / B-frame (Motion Estimation and Motion Compensation with Reference Frame Buffer), followed by Transform &amp; Quantization, Entropy Coding, and Bitrate Control &amp; Bitstream Output."
+        />
+        <figcaption>
+          Figure 1. Video coding workflow and frame structure. Created by 吳建翰 using PowerPoint, based on Sullivan et al. (2012).
+        </figcaption>
+      </figure>
+
+      <h2>3. Codec Comparison</h2>
+      <h3>Table 1. Comparison of video coding standards</h3>
+      <div class="scroll">
+        <table>
+          <tr>
+            <th>Standard</th>
+            <th>Year</th>
+            <th>Compression Efficiency</th>
+            <th>Complexity</th>
+            <th>Licensing &amp; Support</th>
+          </tr>
+          <tr>
+            <td><strong>H.264 / AVC</strong></td>
+            <td>2003</td>
+            <td>Baseline HD standard</td>
+            <td>Low–Moderate</td>
+            <td>Patent-encumbered; universal device support</td>
+          </tr>
+          <tr>
+            <td><strong>H.265 / HEVC</strong></td>
+            <td>2013</td>
+            <td>~50% lower bitrate vs. H.264</td>
+            <td>High</td>
+            <td>Patent pools; wide 4K/8K &amp; mobile hardware support</td>
+          </tr>
+          <tr>
+            <td><strong>AV1</strong></td>
+            <td>2018</td>
+            <td>~30% lower bitrate vs. HEVC</td>
+            <td>Very High</td>
+            <td>Royalty-free; growing browser &amp; hardware support</td>
+          </tr>
+        </table>
+      </div>
+      <p class="meta">
+        Sources: Sullivan et al. (2012), Resource 1; Chen et al. (2020),
+        Resource 3.
+      </p>
+
+      <h2>4. Real-World Applications</h2>
+      <ol>
+        <li>
+          <strong
+            >Case 1: Filming on mobile devices and uploading short videos to
+            social media.</strong
+          >
+          <p>
+            When recording with a mobile phone, the original pixels of the
+            recorded video are usually higher, which increases the file size
+            required for storage. Therefore, before uploading to social media
+            platforms or cloud albums, the video needs to be compressed to save
+            data and speed up uploading and conversion.
+          </p>
+          <p>
+            On mobile devices, hardware codecs are commonly relied upon for
+            acceleration. This approach reduces device power consumption and
+            heat generation while ensuring playback compatibility across
+            different phones and browsers.
+          </p>
+        </li>
+        <li>
+          <strong
+            >Case 2: Broadcast television and high-definition digital video
+            storage (4K/8K broadcasting and media archiving).</strong
+          >
+          <p>
+            In sports broadcasts or the production of refined programs, the
+            pursuit of better image quality follows the logic of the example
+            above, resulting in larger file sizes. This also creates a need for
+            better compression efficiency. This allows for the preservation of
+            image details as much as possible within limited broadcast bandwidth
+            or storage array capacity, thereby presenting viewers with better
+            picture quality.
+          </p>
+          <p>
+            H.265 or next-generation standards are commonly used, and depending
+            on device support, different frame structures and bitrate
+            strategies are used.
+          </p>
+        </li>
+      </ol>
+
+      <h2>5. How This Page Connects to Others</h2>
+      <ul>
+        <li>
+          <strong>Compression Fundamentals</strong> (<a
+            href="compression-fundamentals.html"
+            >Student 1</a
+          >): Introduces spatial redundancy, quantization, and entropy coding;
+          video compression adds temporal prediction across frames.
+        </li>
+        <li>
+          <strong>Image Compression Technologies</strong> (<a href="image.html"
+            >Student 2</a
+          >): Explains intra-frame transform coding used in still images,
+          which directly applies to I-frames in video.
+        </li>
+        <li>
+          <strong>Codec Comparison</strong> (<a href="comparison.html"
+            >Student 5</a
+          >): Compares rate–distortion and complexity trade-offs across image,
+          video, and audio codecs.
+        </li>
+      </ul>
+
+      <h2>6. Annotated Learning Resources</h2>
+      <ol>
+        <li>
+          <strong
+            >"Overview of the High Efficiency Video Coding (HEVC)
+            Standard"</strong
+          >, G. J. Sullivan, J.-R. Ohm, W.-J. Han, and T. Wiegand. Journal
+          paper,
+          <em
+            >IEEE Transactions on Circuits and Systems for Video Technology</em
+          >, 2012. DOI:
+          <a href="https://doi.org/10.1109/TCSVT.2012.2221191"
+            >10.1109/TCSVT.2012.2221191</a
+          >. <em>Supports:</em> hybrid video coding architecture, I/P/B-frame
+          prediction, and HEVC's ~50% bitrate reduction over H.264.<br />
+          <em>Open it to</em> read the core architectural overview of modern
+          video codecs.
+        </li>
+        <li>
+          <strong
+            >"Overview of the H.264/AVC Video Coding Standard"</strong
+          >, T. Wiegand, G. J. Sullivan, G. Bjontegaard, and A. Luthra. Journal
+          paper,
+          <em
+            >IEEE Transactions on Circuits and Systems for Video Technology</em
+          >, 2003. DOI:
+          <a href="https://doi.org/10.1109/TCSVT.2003.815165"
+            >10.1109/TCSVT.2003.815165</a
+          >. <em>Supports:</em> motion estimation, motion compensation, and
+          H.264 baseline characteristics in Table 1.<br />
+          <em>Open it to</em> see how inter-frame prediction was standardized.
+        </li>
+        <li>
+          <strong
+            >"An Overview of Coding Tools in AV1: the First Video Codec from the
+            Alliance for Open Media"</strong
+          >, Y. Chen et al. Journal paper,
+          <em>APSIPA Transactions on Signal and Information Processing</em>,
+          2020. DOI:
+          <a href="https://doi.org/10.1017/ATSIP.2020.2"
+            >10.1017/ATSIP.2020.2</a
+          >. <em>Supports:</em> AV1 compression efficiency, complexity, and
+          royalty-free status in Table 1.<br />
+          <em>Open it to</em> examine how AV1 trades higher encoding cost for
+          lower bitrates.
+        </li>
+        <li>
+          <strong
+            >ITU-T Recommendation H.265, "High efficiency video coding"</strong
+          >, ITU-T. Technical standard.
+          <a href="https://www.itu.int/rec/T-REC-H.265"
+            >https://www.itu.int/rec/T-REC-H.265</a
+          >. <em>Supports:</em> formal specification of frame structures and
+          bitstream syntax.<br />
+          <em>Open it to</em> inspect the official international standard.
+        </li>
+      </ol>
+
+      <h2>7. Learning Reflection</h2>
+      <p>
+        <strong>Key learning points:</strong> While studying video
+        compression, I learned that one of the core mechanisms for reducing file
+        size is leveraging temporal redundancy. Encoders record the
+        displacement and differences between frames. This is combined with the
+        elimination of spatial redundancy, followed by transformation,
+        quantization, and entropy coding to complete the compression process.<br />
+        <strong>Misconception:</strong> Newer video coding formats—such as
+        AV1—do not necessarily perform better in every scenario. Higher
+        compression efficiency typically entails greater computational costs,
+        which can create bottlenecks on devices with limited processing power or
+        strict power consumption constraints.<br />
+        <strong>Verified claim:</strong> In Sullivan et al. (2012), the paper
+        noted that HEVC can reduce the bitrate by approximately 50% compared to
+        H.264 while maintaining high visual quality. However, this performance
+        gain comes at the cost of increased computational complexity. Therefore,
+        selecting a coding format requires balancing compression efficiency
+        against computational requirements.
+      </p>
+
+      <h2>8. AI and Source Use Statement</h2>
+      <p>
+        I used Gemini to assist in planning the HTML page structure, correcting
+        the grammar of the text content, and organizing the columns in the
+        comparison table. All technical definitions, compression ratio data, and
+        reference materials have been independently verified.
+      </p>
+    </main>
+    <footer>
+      <p class="meta">
+        Part of the Multimedia Compression learning hub.
+        <a href="index.html">Back to homepage</a>
+      </p>
+    </footer>
+  </body>
+</html>
