@@ -1,19 +1,41 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" font-family="system-ui, 'Segoe UI', Arial, sans-serif" role="img" aria-labelledby="t d">
   <title id="t">How Adaptive Bitrate Streaming (ABR) works</title>
   <desc id="d">One video is encoded into several bitrate versions and cut into short segments. A manifest lists them. The player picks a version for each segment based on download speed and buffer level.</desc>
+  <style>
+    .bg{fill:#fbfbf8}
+    .box{fill:#ffffff;stroke:#0b6e7f;stroke-width:2}
+    .hd{font-size:16px;font-weight:700;fill:#0b6e7f}
+    .tx{font-size:13.5px;fill:#1d2a2f}
+    .sm{font-size:12px;fill:#52636a}
+    .ln{stroke:#0b6e7f;stroke-width:2;fill:none}
+    .ah{fill:#0b6e7f}
+    .l1{fill:#0b6e7f}.l2{fill:#2f8b9b}.l3{fill:#6fb0bb}.l4{fill:#b9d9de}
+    .wt{fill:#ffffff}.dk{fill:#1d2a2f}
+    .seg{fill:#e8f1f2;stroke:#6fb0bb}
+    .man{fill:#fff7e6;stroke:#d08a1a;stroke-width:1.5}
+    .bw{stroke:#d08a1a}.bwf{fill:#d08a1a}
+    .bar{fill:#0b6e7f;opacity:.85}
+    .ax{stroke:#52636a}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#141b1e}
+      .box{fill:#1c2a2e;stroke:#5cc4d6}
+      .hd{fill:#5cc4d6}.tx{fill:#e4ecee}.sm{fill:#9db0b6}
+      .ln{stroke:#5cc4d6}.ah{fill:#5cc4d6}
+      .l1{fill:#5cc4d6}.l2{fill:#3f9fb0}.l3{fill:#2d7684}.l4{fill:#22525b}
+      .wt{fill:#0f1a1d}.dk{fill:#e4ecee}
+      .seg{fill:#22353a;stroke:#3f9fb0}
+      .man{fill:#2f2817;stroke:#e0a548}
+      .bw{stroke:#e0a548}.bwf{fill:#e0a548}
+      .bar{fill:#5cc4d6;opacity:.8}
+      .ax{stroke:#9db0b6}
+    }
+  </style>
   <defs>
     <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#173460"/>
+      <path class="ah" d="M0,0 L10,5 L0,10 z"/>
     </marker>
-    <style>
-      .box{fill:#fff;stroke:#173460;stroke-width:2}
-      .hd{font-size:16px;font-weight:700;fill:#173460}
-      .tx{font-size:13.5px;fill:#18243b}
-      .sm{font-size:12px;fill:#536787}
-      .ln{stroke:#173460;stroke-width:2;fill:none;marker-end:url(#arr)}
-    </style>
   </defs>
-  <rect width="960" height="560" fill="#f4f6fb"/>
+  <rect class="bg" width="960" height="560"/>
 
   <rect class="box" rx="10" x="20" y="40" width="150" height="120"/>
   <text class="hd" x="95" y="72" text-anchor="middle">① Source video</text>
@@ -23,20 +45,20 @@
   <rect class="box" rx="10" x="210" y="20" width="220" height="200"/>
   <text class="hd" x="320" y="50" text-anchor="middle">② Encode a ladder</text>
   <g font-size="13px">
-    <rect x="228" y="64"  width="184" height="28" rx="5" fill="#173460"/><text x="320" y="83"  fill="#fff" text-anchor="middle">1080p · high bitrate</text>
-    <rect x="228" y="98"  width="184" height="28" rx="5" fill="#3b6aa8"/><text x="320" y="117" fill="#fff" text-anchor="middle">720p · medium-high</text>
-    <rect x="228" y="132" width="184" height="28" rx="5" fill="#7c9fcf"/><text x="320" y="151" fill="#fff" text-anchor="middle">480p · medium</text>
-    <rect x="228" y="166" width="184" height="28" rx="5" fill="#bccde6"/><text x="320" y="185" fill="#18243b" text-anchor="middle">240p · low bitrate</text>
+    <rect class="l1" x="228" y="64"  width="184" height="28" rx="5"/><text class="wt" x="320" y="83"  text-anchor="middle">1080p · high bitrate</text>
+    <rect class="l2" x="228" y="98"  width="184" height="28" rx="5"/><text class="wt" x="320" y="117" text-anchor="middle">720p · medium-high</text>
+    <rect class="l3" x="228" y="132" width="184" height="28" rx="5"/><text class="dk" x="320" y="151" text-anchor="middle">480p · medium</text>
+    <rect class="l4" x="228" y="166" width="184" height="28" rx="5"/><text class="dk" x="320" y="185" text-anchor="middle">240p · low bitrate</text>
   </g>
   <text class="sm" x="320" y="212" text-anchor="middle">e.g. H.264 / HEVC / AV1</text>
 
   <rect class="box" rx="10" x="470" y="20" width="220" height="200"/>
   <text class="hd" x="580" y="50" text-anchor="middle">③ Segments + manifest</text>
-  <g fill="#e9eef7" stroke="#7c9fcf">
+  <g class="seg">
     <rect x="490" y="66" width="34" height="24"/><rect x="528" y="66" width="34" height="24"/><rect x="566" y="66" width="34" height="24"/><rect x="604" y="66" width="34" height="24"/><rect x="642" y="66" width="30" height="24"/>
   </g>
   <text class="sm" x="580" y="108" text-anchor="middle">Each version cut into short segments</text>
-  <rect x="500" y="122" width="160" height="56" rx="6" fill="#fff7e6" stroke="#e6a23c" stroke-width="1.5"/>
+  <rect class="man" x="500" y="122" width="160" height="56" rx="6"/>
   <text class="tx" x="580" y="145" text-anchor="middle">Manifest file</text>
   <text class="sm" x="580" y="166" text-anchor="middle">HLS .m3u8 / DASH .mpd</text>
   <text class="sm" x="580" y="205" text-anchor="middle">Lists every version and segment URL</text>
@@ -47,28 +69,28 @@
   <text class="sm" x="835" y="124" text-anchor="middle">It makes no decisions,</text>
   <text class="sm" x="835" y="142" text-anchor="middle">it only serves files</text>
 
-  <path class="ln" d="M170,100 L206,100"/>
-  <path class="ln" d="M430,120 L466,120"/>
-  <path class="ln" d="M690,100 L726,100"/>
+  <path class="ln" marker-end="url(#arr)" d="M170,100 L206,100"/>
+  <path class="ln" marker-end="url(#arr)" d="M430,120 L466,120"/>
+  <path class="ln" marker-end="url(#arr)" d="M690,100 L726,100"/>
 
   <rect class="box" rx="10" x="560" y="270" width="380" height="140"/>
   <text class="hd" x="750" y="300" text-anchor="middle">⑤ The player decides (client side)</text>
   <text class="tx" x="580" y="330">Input: recent download speed + seconds left in buffer</text>
   <text class="tx" x="580" y="356">Output: which version to fetch for the next segment</text>
   <text class="sm" x="580" y="384">Goal: highest quality without the buffer running empty</text>
-  <path class="ln" d="M835,160 L835,266"/>
+  <path class="ln" marker-end="url(#arr)" d="M835,160 L835,266"/>
   <text class="sm" x="845" y="220">HTTP GET, one</text>
   <text class="sm" x="845" y="236">segment at a time</text>
-  <path class="ln" d="M600,270 C560,240 560,190 580,182" stroke-dasharray="6 4"/>
+  <path class="ln" marker-end="url(#arr)" d="M600,270 C560,240 560,190 580,182" stroke-dasharray="6 4"/>
   <text class="sm" x="440" y="250">Fetch manifest first</text>
 
   <rect class="box" rx="10" x="20" y="270" width="510" height="270"/>
   <text class="hd" x="275" y="298" text-anchor="middle">⑥ Example: the network slows down (illustration)</text>
   <text class="sm" x="80" y="322">↓ From segment 4 bandwidth drops, so the player picks lower versions</text>
-  <line x1="70" y1="500" x2="510" y2="500" stroke="#536787"/>
-  <line x1="70" y1="330" x2="70" y2="500" stroke="#536787"/>
+  <line class="ax" x1="70" y1="500" x2="510" y2="500"/>
+  <line class="ax" x1="70" y1="330" x2="70" y2="500"/>
   <text class="sm" x="32" y="415" transform="rotate(-90 32 415)" text-anchor="middle">Bitrate</text>
-  <g fill="#173460" opacity=".85">
+  <g class="bar">
     <rect x="75"  y="360" width="50" height="140"/>
     <rect x="130" y="360" width="50" height="140"/>
     <rect x="185" y="360" width="50" height="140"/>
@@ -78,10 +100,10 @@
     <rect x="405" y="410" width="50" height="90"/>
     <rect x="460" y="360" width="45" height="140"/>
   </g>
-  <polyline points="70,340 160,345 220,350 250,430 330,440 360,400 420,360 510,345" fill="none" stroke="#e6a23c" stroke-width="2.5" stroke-dasharray="7 5"/>
-  <rect x="80" y="527" width="14" height="4" fill="#e6a23c"/><text class="sm" x="100" y="532">Available bandwidth</text>
-  <rect x="230" y="521" width="14" height="12" fill="#173460"/><text class="sm" x="250" y="532">Chosen version</text>
+  <polyline class="bw" points="70,340 160,345 220,350 250,430 330,440 360,400 420,360 510,345" fill="none" stroke-width="2.5" stroke-dasharray="7 5"/>
   <text class="sm" x="505" y="516" text-anchor="end">Time (one bar = one segment) →</text>
+  <rect class="bwf" x="80" y="527" width="14" height="4"/><text class="sm" x="100" y="532">Available bandwidth</text>
+  <rect class="bar" x="230" y="521" width="14" height="12"/><text class="sm" x="250" y="532">Chosen version</text>
 
   <text class="sm" x="560" y="446">Original diagram by 郭家維. Based on RFC 8216 (HLS)</text>
   <text class="sm" x="560" y="464">and Huang et al., SIGCOMM 2014. Resolutions and</text>

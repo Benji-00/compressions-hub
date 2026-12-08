@@ -1,274 +1,261 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Applications and Emerging Developments | Multimedia Learning Hub</title>
-<style>
-  /* Base layout (the group site has no shared style.css) */
-  *{box-sizing:border-box}
-  body.s6{margin:0;background:#f3f6fb;color:#18243b;font:16px/1.7 system-ui,-apple-system,"Segoe UI","Microsoft JhengHei",sans-serif}
-  .s6 a{color:#2f63b6}
-  .s6-hero{background:#173460;color:#fff;padding:2rem max(5vw,calc((100% - 1000px)/2)) 3.4rem}
-  .s6-hero nav{display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin-top:.6rem}
-  .s6-hero nav a{color:#fff;font-size:.92rem}
-  .s6 main{width:min(1000px,92%);margin:0 auto}
-  .s6 main>section{background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(23,52,96,.08);margin:0 0 1.2rem}
-  .s6 footer{text-align:center;color:#536787;font-size:.88rem;padding:1.5rem 0 2.5rem}
-  .s6 code{background:#eef2f8;padding:.05rem .35rem;border-radius:4px;font-size:.9em}
-  .s6{--ink:#18243b;--muted:#536787;--navy:#173460;--blue:#2f63b6;--sky:#e8f0fb;--line:#dbe3ef;--amber:#e6a23c;--amber-bg:#fff7e9;--green:#1f8a5b;--green-bg:#e9f7f0;--rose:#c2410c;--rose-bg:#fdf1ea}
-  header.s6-hero{padding-bottom:2.4rem}
-  .s6-hero .kicker{letter-spacing:.12em;font-size:.8rem;opacity:.8;margin:0}
-  .s6-hero h1{font-size:2.2rem;margin:.4rem 0 .3rem}
-  .s6-hero .sub{opacity:.85;margin:0 0 1rem;font-size:1.05rem}
-  .s6-hero nav a{opacity:.9}
-  .s6 main{padding-top:1.2rem}
-  .s6 section{padding:1.6rem 1.8rem}
-  .s6 h2{display:flex;align-items:center;gap:.6rem;font-size:1.45rem;margin:0 0 1rem;color:var(--navy)}
-  .s6 h2 .num{display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--navy);color:#fff;font-size:1rem;flex:none}
-  .s6 h3{color:var(--navy);margin:1.6rem 0 .6rem;font-size:1.1rem}
-  .s6 .lead{font-size:1.08rem;color:var(--ink)}
-  .s6 sup a,.s6 a.cite{font-size:.78em;text-decoration:none;font-weight:600;color:var(--blue);margin-left:1px}
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Applications and Emerging Developments</title>
+    <style>
+      :root {
+        --bg: #fbfbf8;
+        --ink: #1d2a2f;
+        --mute: #52636a;
+        --line: #cfd8da;
+        --accent: #0b6e7f;
+        --soft: #e8f1f2;
+        --code: #f0f3f3;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #141b1e;
+          --ink: #e4ecee;
+          --mute: #9db0b6;
+          --line: #2e3d42;
+          --accent: #5cc4d6;
+          --soft: #1c2a2e;
+          --code: #1f2b2f;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 17px/1.65 Georgia, "Noto Serif TC", serif;
+      }
+      main, header, footer, nav {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      nav {
+        padding-top: 14px;
+        font: 15px system-ui, sans-serif;
+        color: var(--mute);
+      }
+      nav a { margin-right: 14px; }
+      a { color: var(--accent); }
+      h1 { font: 700 2rem/1.2 system-ui, sans-serif; margin: 0.6em 0 0.2em; }
+      h2 {
+        font: 650 1.3rem/1.3 system-ui, sans-serif;
+        margin: 2.2em 0 0.5em;
+        padding-top: 0.8em;
+        border-top: 1px solid var(--line);
+      }
+      h3 { font: 600 1.05rem system-ui, sans-serif; margin: 1.4em 0 0.3em; }
+      .meta { font: 15px system-ui, sans-serif; color: var(--mute); }
+      .box {
+        background: var(--soft);
+        border-left: 4px solid var(--accent);
+        padding: 12px 16px;
+        margin: 1em 0;
+      }
+      code { font-family: ui-monospace, Consolas, monospace; font-size: 0.92em; }
+      .scroll { overflow-x: auto; }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font: 15px/1.5 system-ui, sans-serif;
+        min-width: 560px;
+      }
+      th, td {
+        border: 1px solid var(--line);
+        padding: 7px 10px;
+        text-align: left;
+        vertical-align: top;
+      }
+      th { background: var(--soft); }
+      td.nw { white-space: nowrap; }
+      tr:target { background: var(--soft); }
+      figure { margin: 1.2em 0; }
+      figcaption { font: 14px system-ui, sans-serif; color: var(--mute); }
+      li { margin: 0.5em 0; }
+      sup a { text-decoration: none; font: 600 0.75em system-ui, sans-serif; }
+      :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+      img { max-width: 100%; height: auto; display: block; }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="Site">
+      <a href="index.html">Home</a
+      ><a href="compression-fundamentals.html">1 Fundamentals</a
+      ><a href="image.html">2 Image</a><a href="video.html">3 Video</a
+      ><a href="audio.html">4 Audio</a><a href="comparison.html">5 Comparison</a
+      ><a href="applications.html" aria-current="page">6 Applications</a
+      ><a href="resources.html">Resource library</a>
+    </nav>
 
-  /* author card */
-  .s6 .author{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;align-items:center;margin-top:-2.6rem;position:relative}
-  .s6 .author div{display:flex;flex-direction:column}
-  .s6 .author small{color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em}
-  .s6 .author strong{font-size:1rem}
-  .s6 .toc{display:flex;flex-wrap:wrap;gap:.5rem;margin-left:auto}
-  .s6 .toc a{font-size:.82rem;padding:.25rem .7rem;border-radius:99px;background:var(--sky);text-decoration:none;color:var(--navy)}
-  .s6 .toc a:hover{background:#d5e3f8}
+    <header>
+      <h1>Applications and Emerging Developments</h1>
+      <p class="meta">
+        Topic #1: Multimedia Compression &nbsp;|&nbsp; Section 6 of 6<br />
+        Author: <strong>郭家維</strong> (Student ID: 1130354) &nbsp;|&nbsp;
+        Section owner: Student 6, Applications and Emerging Developments &nbsp;|&nbsp; Group 9
+      </p>
+      <div class="box">
+        <strong>Learning goals.</strong> After this page you can:<br />
+        (1) explain how adaptive bitrate streaming avoids stalling<br />
+        (2) compare what streaming, web, mobile and real-time calls each care about<br />
+        (3) describe newer codecs (VVC, AV2) and why they spread slowly.
+      </div>
+    </header>
 
-  /* ABR steps */
-  .s6 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1rem 0;padding:0;list-style:none;counter-reset:st}
-  .s6 .steps li{background:var(--sky);border-radius:12px;padding:1rem 1rem 1rem 1rem;position:relative;counter-increment:st}
-  .s6 .steps li::before{content:"Step " counter(st);display:block;font-size:.75rem;font-weight:700;letter-spacing:.08em;color:var(--blue);text-transform:uppercase;margin-bottom:.3rem}
-  .s6 .steps b{display:block;color:var(--navy);margin-bottom:.2rem}
-  .s6 .key{border-left:4px solid var(--amber);background:var(--amber-bg);padding:.8rem 1rem;border-radius:0 10px 10px 0;margin:1rem 0}
-  .s6 figure{margin:1.4rem 0 .4rem;text-align:center}
-  .s6 figure img{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
-  .s6 figcaption{font-size:.88rem;color:var(--muted);margin-top:.5rem}
+    <main>
+      <h2>1. Core technical explanation</h2>
+      <p>
+        Compression exists to deliver video and audio to people. But network
+        speed keeps changing and devices are all different, so each situation
+        needs a different approach.
+      </p>
 
-  /* scenario cards */
-  .s6 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:.6rem 0}
-  .s6 .card{border:1px solid var(--line);border-radius:12px;padding:1rem;box-shadow:none;margin:0;background:#fff}
-  .s6 .card .ic{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;background:var(--sky);margin-bottom:.5rem}
-  .s6 .card .ic svg{width:20px;height:20px;stroke:var(--navy);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .s6 .card h4{margin:0 0 .3rem;color:var(--navy)}
-  .s6 .card p{margin:0;font-size:.95rem}
+      <h3>Adaptive Bitrate Streaming (ABR)</h3>
+      <p>Streaming services (HLS, MPEG-DASH) use ABR to avoid stalling<sup><a href="#r1">[1]</a></sup>:</p>
+      <ol>
+        <li>The server encodes the video into several quality versions and cuts each one into segments a few seconds long.</li>
+        <li>A manifest file (<code>.m3u8</code> or <code>.mpd</code>) lists every version and segment URL.</li>
+        <li>For each segment, the player picks the best version from download speed and buffer level: lower quality when the network slows, higher when it recovers.</li>
+      </ol>
+      <p>
+        <strong>The player on the user's device makes the decision.</strong> A
+        Netflix–Stanford study showed that choosing by buffer level reduced
+        rebuffering by about 10–20%<sup><a href="#r2">[2]</a></sup>.
+      </p>
 
-  /* codec badges */
-  .s6 .codecs{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-  .s6 .codec{border-radius:12px;padding:1rem;border:1px solid var(--line)}
-  .s6 .codec .tag{display:inline-block;font-size:.72rem;font-weight:700;padding:.15rem .55rem;border-radius:99px;margin-bottom:.4rem}
-  .s6 .tag.paid{background:var(--rose-bg);color:var(--rose)}
-  .s6 .tag.free{background:var(--green-bg);color:var(--green)}
-  .s6 .codec h4{margin:0 0 .3rem;color:var(--navy);font-size:1.05rem}
-  .s6 .codec p{margin:0;font-size:.95rem}
+      <h3>Other application scenarios</h3>
+      <p>
+        <strong>Web delivery:</strong> WebP and AVIF files are smaller than
+        JPEG, so pages load faster. Older browsers may not support them, so a
+        JPEG is kept as a backup<sup><a href="#r8">[8]</a></sup>.<br />
+        <strong>Mobile usage:</strong> phones care about storage, battery and
+        data. A new format only spreads once phones can decode it in
+        hardware<sup><a href="#r4">[4]</a></sup>.<br />
+        <strong>Real-time communication:</strong> video calls cannot buffer, so
+        low delay matters most. WebRTC requires support for the Opus audio
+        codec<sup><a href="#r6">[6]</a></sup>.
+      </p>
 
-  /* tables */
-  .s6 .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
-  .s6 table{border-collapse:collapse;width:100%;font-size:.93rem}
-  .s6 th{background:var(--navy);color:#fff;font-weight:600;text-align:left;border:none;padding:.7rem .8rem}
-  .s6 td{border:none;border-top:1px solid var(--line);padding:.7rem .8rem;vertical-align:top}
-  .s6 tbody tr:nth-child(even){background:#f8fafd}
-  .s6 td.nw,.s6 th.nw{white-space:nowrap}
-  .s6 td.sc{font-weight:600;color:var(--navy)}
-  .s6 .res td:first-child{font-weight:700;color:var(--blue);text-align:center}
-  .s6 .res tr:target{background:var(--amber-bg)}
+      <h3>New codecs</h3>
+      <p>
+        <strong>VVC (H.266)</strong> is an international standard finished in
+        2020. It needs about 50% less bitrate than HEVC for the same quality,
+        but requires patent licensing<sup><a href="#r3">[3]</a></sup>.<br />
+        <strong>AV2</strong> is the royalty-free successor to AV1, released by
+        AOMedia in June 2026. Hardware support will take a few
+        years<sup><a href="#r5">[5]</a></sup>.
+      </p>
 
-  /* case studies */
-  .s6 .case{border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.3rem;margin:1rem 0}
-  .s6 .case .label{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
-  .s6 .case h3{margin:.2rem 0 .6rem}
-  .s6 .stats{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:.9rem}
-  .s6 .stat{flex:1 1 140px;background:var(--sky);border-radius:10px;padding:.7rem .9rem}
-  .s6 .stat b{display:block;font-size:1.55rem;color:var(--navy);line-height:1.2}
-  .s6 .stat span{font-size:.82rem;color:var(--muted)}
+      <h2>2. Concept diagram</h2>
+      <figure>
+        <img
+          src="images/abr-pipeline.svg"
+          alt="ABR flow: the source video is encoded into several bitrate versions, cut into segments and listed in a manifest, served over HTTP, and the player picks a version for each segment. A small chart shows the chosen bitrate dropping when bandwidth drops."
+        />
+        <figcaption>
+          Figure 1. How ABR works, created by myself. Based on Resources 1 and
+          2; the chart values are illustrative only.
+        </figcaption>
+      </figure>
 
-  /* connections */
-  .s6 .links{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-  .s6 .link{display:block;border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
-  .s6 .link:hover{border-color:var(--blue);transform:translateY(-2px)}
-  .s6 .link small{color:var(--muted);font-weight:600}
-  .s6 .link h4{margin:.2rem 0 .4rem;color:var(--blue)}
-  .s6 .link p{margin:0;font-size:.93rem}
+      <h2>3. Comparison: four application scenarios</h2>
+      <div class="scroll">
+        <table>
+          <tr><th>Scenario</th><th>Main concern</th><th>Typical technology</th><th>Main trade-off</th><th>Source</th></tr>
+          <tr><td>Video streaming</td><td>Stable quality, no stalling</td><td>HLS / DASH; H.264, HEVC, AV1</td><td>Many versions cost more storage and encoding</td><td class="nw"><a href="#r1">[1]</a> <a href="#r4">[4]</a></td></tr>
+          <tr><td>Real-time communication</td><td>Low delay</td><td>WebRTC; Opus</td><td>No buffering; can only lower bitrate on the fly</td><td class="nw"><a href="#r6">[6]</a></td></tr>
+          <tr><td>Web images</td><td>Load speed, compatibility</td><td>JPEG, WebP, AVIF</td><td>Smaller files, but a backup format is needed</td><td class="nw"><a href="#r8">[8]</a></td></tr>
+          <tr><td>Mobile devices</td><td>Storage, battery, data</td><td>HEVC, AV1</td><td>Saves data, but needs hardware decoding</td><td class="nw"><a href="#r4">[4]</a></td></tr>
+        </table>
+      </div>
 
-  /* reflection */
-  .s6 .refl{display:grid;gap:.8rem}
-  .s6 .refl div{border-radius:12px;padding:.9rem 1.1rem}
-  .s6 .refl b{display:block;margin-bottom:.2rem}
-  .s6 .r1{background:var(--sky)} .s6 .r1 b{color:var(--navy)}
-  .s6 .r2{background:var(--rose-bg)} .s6 .r2 b{color:var(--rose)}
-  .s6 .r3{background:var(--green-bg)} .s6 .r3 b{color:var(--green)}
-  .s6 .ai{font-size:.93rem;color:var(--muted)}
-  .s6 .top{display:inline-block;margin-top:.5rem;font-size:.85rem}
+      <h2>4. Real-world case studies</h2>
+      <h3>Case 1: Netflix adopts AV1 (streaming + mobile)</h3>
+      <p>
+        AV1 is a royalty-free video codec from AOMedia. Netflix launched it
+        first on Android phones in 2020, because mobile viewers care about data
+        use, then expanded to TVs and browsers. By December 2025, AV1 powered
+        about 30% of Netflix streaming, used about one-third less bandwidth
+        than AVC and HEVC, and had 45% fewer buffering
+        interruptions<sup><a href="#r4">[4]</a></sup>.
+      </p>
+      <h3>Case 2: Discord voice chat (real-time communication)</h3>
+      <p>
+        Game voice chat must be real-time. Discord builds its voice features on
+        WebRTC and in 2018 supported about 2.5 million concurrent voice
+        users<sup><a href="#r7">[7]</a></sup>. Opus, the codec WebRTC uses, can
+        change its bitrate between 6 and 510 kbit/s and has built-in forward
+        error correction (FEC) to recover sound when packets are
+        lost<sup><a href="#r9">[9]</a></sup>.
+      </p>
 
-  @media (max-width:760px){
-    .s6 .steps,.s6 .cards,.s6 .codecs,.s6 .links{grid-template-columns:1fr}
-    .s6-hero h1{font-size:1.7rem}
-    .s6 .toc{margin-left:0}
-  }
-</style>
-</head>
-<body class="s6">
-<header class="s6-hero" id="top">
-  <p class="kicker">INTRODUCTION TO MULTIMEDIA COMMUNICATIONS · TOPIC #1 MULTIMEDIA COMPRESSION</p>
-  <h1>Applications and Emerging Developments</h1>
-  <p class="sub">Where compression meets the real world: streaming, the web, phones and live calls.</p>
-  <nav aria-label="Group navigation"><a href="index.html">Home</a><a href="compression-fundamentals.html">1 Fundamentals</a><a href="image.html">2 Image</a><a href="video.html">3 Video</a><a href="audio.html">4 Audio</a><a href="comparison.html">5 Comparison</a><a href="applications.html" aria-current="page"><b>6 Applications</b></a><a href="resources.html">Resource library</a><a href="contributions.html">Team contributions</a></nav>
-</header>
-<main>
+      <h2>5. Annotated resources</h2>
+      <div class="scroll">
+        <table>
+          <tr><th>#</th><th>Resource (author / organization)</th><th>Type, year</th><th>Concept supported</th><th>Why open it</th></tr>
+          <tr id="r1"><td>1</td><td><a href="https://www.rfc-editor.org/rfc/rfc8216">HTTP Live Streaming (RFC 8216)</a>, R. Pantos (Apple) &amp; W. May</td><td>IETF specification, 2017</td><td>ABR segments and manifest</td><td>Section 2 shows a real .m3u8 example</td></tr>
+          <tr id="r2"><td>2</td><td><a href="https://doi.org/10.1145/2619239.2626296">A Buffer-Based Approach to Rate Adaptation</a>, T.-Y. Huang et al. (Stanford, Netflix)</td><td>ACM SIGCOMM paper, 2014</td><td>How the player picks a version; 10–20% less rebuffering</td><td>Experiments on the real Netflix service</td></tr>
+          <tr id="r3"><td>3</td><td><a href="https://doi.org/10.1109/TCSVT.2021.3101953">Overview of the VVC Standard and its Applications</a>, B. Bross et al.</td><td>IEEE TCSVT journal paper, 2021</td><td>VVC saves about 50% vs. HEVC</td><td>Written by the standard's authors; the abstract is enough</td></tr>
+          <tr id="r4"><td>4</td><td><a href="https://netflixtechblog.com/av1-now-powering-30-of-netflix-streaming-02f592242d80">AV1 — Now Powering 30% of Netflix Streaming</a>, Netflix Technology Blog</td><td>Industry case study, 2025</td><td>Case 1; mobile and hardware decoding</td><td>First-hand story of a codec spreading from phones to TVs</td></tr>
+          <tr id="r5"><td>5</td><td><a href="https://aomedia.org/press%20releases/Alliance-for-Open-Media-Releases-AV2-Codec/">Alliance for Open Media Releases AV2 Codec</a>, AOMedia</td><td>Official press release, 2026</td><td>AV2 release</td><td>Official source on the newest codec</td></tr>
+          <tr id="r6"><td>6</td><td><a href="https://www.rfc-editor.org/rfc/rfc7874">WebRTC Audio Codec and Processing Requirements (RFC 7874)</a>, J.-M. Valin &amp; C. Bran</td><td>IETF standard, 2016</td><td>WebRTC must support Opus</td><td>Short; Section 3 lists required codecs</td></tr>
+          <tr id="r7"><td>7</td><td><a href="https://discord.com/blog/how-discord-handles-two-and-half-million-concurrent-voice-users-using-webrtc">How Discord Handles Two and Half Million Concurrent Voice Users using WebRTC</a>, Discord</td><td>Industry case study, 2018</td><td>Case 2</td><td>How a large service really uses WebRTC</td></tr>
+          <tr id="r8"><td>8</td><td><a href="https://developer.mozilla.org/docs/Web/Media/Guides/Formats/Image_types">Image file type and format guide</a>, MDN Web Docs</td><td>Technical documentation</td><td>WebP, AVIF and backup formats</td><td>A standard reference for web developers</td></tr>
+          <tr id="r9"><td>9</td><td><a href="https://www.rfc-editor.org/rfc/rfc6716">Definition of the Opus Audio Codec (RFC 6716)</a>, J.-M. Valin, K. Vos &amp; T. Terriberry</td><td>IETF standard, 2012</td><td>Opus 6–510 kbit/s, FEC</td><td>The abstract explains Opus's key features</td></tr>
+        </table>
+      </div>
 
-<section class="author">
-  <div><small>Author</small><strong>郭家維</strong></div>
-  <div><small>Student ID</small><strong>1130354</strong></div>
-  <nav class="toc" aria-label="On this page">
-    <a href="#explain">Explanation</a><a href="#compare">Comparison</a><a href="#cases">Cases</a><a href="#resources">Resources</a><a href="#reflection">Reflection</a>
-  </nav>
-</section>
+      <h2>6. Connections to other pages</h2>
+      <ul>
+        <li>
+          <a href="video.html"><strong>Video Compression Technologies</strong></a>
+          (Student 3, 吳建翰): that page explains how H.264, HEVC and AV1
+          compress video; this page shows how those codecs are used for
+          streaming.
+        </li>
+        <li>
+          <a href="comparison.html"><strong>Comparison of Compression Technologies</strong></a>
+          (Student 5, 呂銘家): that page compares codecs by file size and
+          quality; this page adds which choice fits which real situation.
+        </li>
+      </ul>
 
-<section id="explain">
-  <h2><span class="num">1</span>Core Technical Explanation</h2>
-  <p class="lead">Compression exists to deliver video and audio to people. But network speed keeps changing and devices are all different, so each situation needs a different approach.</p>
+      <h2>7. Reflection and verification</h2>
+      <p>
+        <strong>Key learning points:</strong> there is no single best
+        compression method; it depends on the situation. Streaming needs stable
+        quality, calls need low delay, and websites and phones also care about
+        compatibility and battery. I was also surprised that in ABR the player,
+        not the server, chooses the quality.<br />
+        <strong>Misconception:</strong> "The newest codec is always the best."
+        A new codec spreads only when devices can decode it in hardware, and
+        VVC also has licensing costs. Numbers like "50% savings" come from
+        specific test conditions and do not apply to every video.<br />
+        <strong>Verified claim:</strong> Opus can change its bitrate between 6
+        and 510 kbit/s. I checked this in the abstract of RFC 6716
+        (Resource 9).
+      </p>
 
-  <h3>Adaptive Bitrate Streaming (ABR)</h3>
-  <p>Streaming services (HLS, MPEG-DASH) use ABR to avoid stalling<sup><a href="#r1">[1]</a></sup>:</p>
-  <ol class="steps">
-    <li><b>Encode &amp; cut</b>The server encodes the video into several quality versions and cuts each one into segments a few seconds long.</li>
-    <li><b>List in a manifest</b>A manifest file (<code>.m3u8</code> or <code>.mpd</code>) lists every version and segment URL.</li>
-    <li><b>Player picks</b>For each segment, the player picks the best version from download speed and buffer level: lower when the network slows, higher when it recovers.</li>
-  </ol>
-  <p class="key"><strong>Key point:</strong> the player on the user's device makes the decision. A Netflix–Stanford study showed that choosing by buffer level reduced rebuffering by about 10–20%<sup><a href="#r2">[2]</a></sup>.</p>
-  <figure>
-    <img src="images/abr-pipeline.svg" alt="ABR flow: the source video is encoded into several bitrate versions, cut into segments and listed in a manifest, served over HTTP, and the player picks a version for each segment. A small chart shows the chosen bitrate dropping when bandwidth drops.">
-    <figcaption>Figure 1. How ABR works (original diagram). Based on [1] and [2]; chart values are illustrative only.</figcaption>
-  </figure>
-
-  <h3>Other Application Scenarios</h3>
-  <div class="cards">
-    <div class="card">
-      <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
-      <h4>Web delivery</h4>
-      <p>WebP and AVIF files are smaller than JPEG, so pages load faster. Older browsers may not support them, so a JPEG is kept as a backup<sup><a href="#r8">[8]</a></sup>.</p>
-    </div>
-    <div class="card">
-      <div class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
-      <h4>Mobile usage</h4>
-      <p>Phones care about storage, battery and data. A new format only spreads once phones can decode it in hardware<sup><a href="#r4">[4]</a></sup>.</p>
-    </div>
-    <div class="card">
-      <div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></svg></div>
-      <h4>Real-time communication</h4>
-      <p>Video calls cannot buffer, so low delay matters most. WebRTC requires support for the Opus audio codec<sup><a href="#r6">[6]</a></sup>.</p>
-    </div>
-  </div>
-
-  <h3>New Codecs</h3>
-  <div class="codecs">
-    <div class="codec">
-      <span class="tag paid">Patent licensing</span>
-      <h4>VVC (H.266) · 2020</h4>
-      <p>An international standard. It needs about 50% less bitrate than HEVC for the same quality<sup><a href="#r3">[3]</a></sup>.</p>
-    </div>
-    <div class="codec">
-      <span class="tag free">Royalty-free</span>
-      <h4>AV2 · June 2026</h4>
-      <p>The successor to AV1, released by AOMedia. Hardware support will take a few years<sup><a href="#r5">[5]</a></sup>.</p>
-    </div>
-  </div>
-</section>
-
-<section id="compare">
-  <h2><span class="num">2</span>Comparison: Four Application Scenarios</h2>
-  <div class="tbl">
-  <table>
-    <thead><tr><th>Scenario</th><th>Main concern</th><th>Typical technology</th><th>Main trade-off</th><th class="nw">Source</th></tr></thead>
-    <tbody>
-    <tr><td class="sc">Video streaming</td><td>Stable quality, no stalling</td><td>HLS / DASH; H.264, HEVC, AV1</td><td>Many versions cost more storage and encoding</td><td class="nw"><a href="#r1">[1]</a> <a href="#r4">[4]</a></td></tr>
-    <tr><td class="sc">Real-time communication</td><td>Low delay</td><td>WebRTC; Opus</td><td>No buffering; can only lower bitrate on the fly</td><td class="nw"><a href="#r6">[6]</a></td></tr>
-    <tr><td class="sc">Web images</td><td>Load speed, compatibility</td><td>JPEG, WebP, AVIF</td><td>Smaller files, but a backup format is needed</td><td class="nw"><a href="#r8">[8]</a></td></tr>
-    <tr><td class="sc">Mobile devices</td><td>Storage, battery, data</td><td>HEVC, AV1</td><td>Saves data, but needs hardware decoding</td><td class="nw"><a href="#r4">[4]</a></td></tr>
-    </tbody>
-  </table>
-  </div>
-</section>
-
-<section id="cases">
-  <h2><span class="num">3</span>Real-World Case Studies</h2>
-  <div class="case">
-    <span class="label">Case 1 · Streaming + mobile</span>
-    <h3>Netflix adopts AV1</h3>
-    <p>AV1 is a royalty-free video codec from AOMedia. Netflix launched it first on Android phones in 2020, because mobile viewers care about data use, then expanded to TVs and browsers<sup><a href="#r4">[4]</a></sup>.</p>
-    <div class="stats">
-      <div class="stat"><b>~30%</b><span>of Netflix streaming on AV1 (Dec 2025)</span></div>
-      <div class="stat"><b>~1/3</b><span>less bandwidth than AVC and HEVC</span></div>
-      <div class="stat"><b>45%</b><span>fewer buffering interruptions</span></div>
-    </div>
-  </div>
-  <div class="case">
-    <span class="label">Case 2 · Real-time communication</span>
-    <h3>Discord voice chat</h3>
-    <p>Game voice chat must be real-time. Discord builds its voice features on WebRTC<sup><a href="#r7">[7]</a></sup>. Opus, the codec WebRTC uses, adjusts its bitrate on the fly and has built-in forward error correction (FEC) to recover sound when packets are lost<sup><a href="#r9">[9]</a></sup>.</p>
-    <div class="stats">
-      <div class="stat"><b>2.5 M</b><span>concurrent voice users (2018)<sup><a href="#r7">[7]</a></sup></span></div>
-      <div class="stat"><b>6–510</b><span>kbit/s Opus bitrate range<sup><a href="#r9">[9]</a></sup></span></div>
-    </div>
-  </div>
-</section>
-
-<section id="resources">
-  <h2><span class="num">4</span>Annotated Resources</h2>
-  <div class="tbl">
-  <table class="res">
-    <thead><tr><th>#</th><th>Resource (author / organization)</th><th>Type, year</th><th>Concept supported</th><th>Why open it</th></tr></thead>
-    <tbody>
-    <tr id="r1"><td>1</td><td><a href="https://www.rfc-editor.org/rfc/rfc8216">HTTP Live Streaming (RFC 8216)</a>, R. Pantos (Apple) &amp; W. May</td><td>IETF specification, 2017</td><td>ABR segments and manifest</td><td>Section 2 shows a real .m3u8 example</td></tr>
-    <tr id="r2"><td>2</td><td><a href="https://doi.org/10.1145/2619239.2626296">A Buffer-Based Approach to Rate Adaptation</a>, T.-Y. Huang et al. (Stanford, Netflix)</td><td>ACM SIGCOMM paper, 2014</td><td>How the player picks a version; 10–20% less rebuffering</td><td>Experiments on the real Netflix service</td></tr>
-    <tr id="r3"><td>3</td><td><a href="https://doi.org/10.1109/TCSVT.2021.3101953">Overview of the VVC Standard and its Applications</a>, B. Bross et al.</td><td>IEEE TCSVT journal paper, 2021</td><td>VVC saves about 50% vs. HEVC</td><td>Written by the standard's authors; the abstract is enough</td></tr>
-    <tr id="r4"><td>4</td><td><a href="https://netflixtechblog.com/av1-now-powering-30-of-netflix-streaming-02f592242d80">AV1 — Now Powering 30% of Netflix Streaming</a>, Netflix Technology Blog</td><td>Industry case study, 2025</td><td>Case 1; mobile and hardware decoding</td><td>First-hand story of a codec spreading from phones to TVs</td></tr>
-    <tr id="r5"><td>5</td><td><a href="https://aomedia.org/press%20releases/Alliance-for-Open-Media-Releases-AV2-Codec/">Alliance for Open Media Releases AV2 Codec</a>, AOMedia</td><td>Official press release, 2026</td><td>AV2 release</td><td>Official source on the newest codec</td></tr>
-    <tr id="r6"><td>6</td><td><a href="https://www.rfc-editor.org/rfc/rfc7874">WebRTC Audio Codec and Processing Requirements (RFC 7874)</a>, J.-M. Valin &amp; C. Bran</td><td>IETF standard, 2016</td><td>WebRTC must support Opus</td><td>Short; Section 3 lists required codecs</td></tr>
-    <tr id="r7"><td>7</td><td><a href="https://discord.com/blog/how-discord-handles-two-and-half-million-concurrent-voice-users-using-webrtc">How Discord Handles Two and Half Million Concurrent Voice Users using WebRTC</a>, Discord</td><td>Industry case study, 2018</td><td>Case 2</td><td>How a large service really uses WebRTC</td></tr>
-    <tr id="r8"><td>8</td><td><a href="https://developer.mozilla.org/docs/Web/Media/Guides/Formats/Image_types">Image file type and format guide</a>, MDN Web Docs</td><td>Technical documentation</td><td>WebP, AVIF and backup formats</td><td>A standard reference for web developers</td></tr>
-    <tr id="r9"><td>9</td><td><a href="https://www.rfc-editor.org/rfc/rfc6716">Definition of the Opus Audio Codec (RFC 6716)</a>, J.-M. Valin, K. Vos &amp; T. Terriberry</td><td>IETF standard, 2012</td><td>Opus 6–510 kbit/s, FEC</td><td>The abstract explains Opus's key features</td></tr>
-    </tbody>
-  </table>
-  </div>
-</section>
-
-<section id="connections">
-  <h2><span class="num">5</span>Connections to Other Pages</h2>
-  <div class="links">
-    <a class="link" href="video.html">
-      <small>Student 3 · 吳建翰</small>
-      <h4>Video Compression Technologies →</h4>
-      <p>That page explains how H.264, HEVC and AV1 compress video; this page shows how those codecs are used for streaming.</p>
-    </a>
-    <a class="link" href="comparison.html">
-      <small>Student 5 · 呂銘家</small>
-      <h4>Comparison of Compression Technologies →</h4>
-      <p>That page compares codecs by file size and quality; this page adds which choice fits which real situation.</p>
-    </a>
-  </div>
-</section>
-
-<section id="reflection">
-  <h2><span class="num">6</span>Learning Reflection</h2>
-  <div class="refl">
-    <div class="r1"><b>Key learning</b>There is no single best compression method; it depends on the situation. Streaming needs stable quality, calls need low delay, and websites and phones also care about compatibility and battery. I was also surprised that in ABR the player, not the server, chooses the quality.</div>
-    <div class="r2"><b>Common misconception</b>"The newest codec is always the best." A new codec spreads only when devices can decode it in hardware, and VVC also has licensing costs. Numbers like "50% savings" come from specific test conditions and do not apply to every video.</div>
-    <div class="r3"><b>Verified claim</b>Opus can change its bitrate between 6 and 510 kbit/s. I checked this in the abstract of RFC 6716<sup><a href="#r9">[9]</a></sup>.</div>
-  </div>
-</section>
-
-<section id="ai">
-  <h2><span class="num">7</span>AI and Source Use</h2>
-  <p class="ai">I used Anthropic's Claude to help search for sources, draft text and tables, and create a first draft of the SVG diagram. I checked every technical statement, number and link against the original sources above. AI output is not cited as a source.</p>
-  <a class="top" href="#top">↑ Back to top</a>
-</section>
-
-</main>
-<footer>Multimedia Learning Hub · Applications and Emerging Developments · 郭家維</footer>
-</body>
+      <h2>8. AI and Source Use</h2>
+      <p>
+        I used Claude to help search for sources, draft text and tables, and
+        create a first draft of the SVG diagram. I checked every technical
+        statement, number and link against the sources listed in Section 5.
+        AI output was not used as a source.
+      </p>
+    </main>
+    <footer>
+      <p class="meta">
+        Part of the Multimedia Compression learning hub.
+        <a href="index.html">Back to homepage</a>
+      </p>
+    </footer>
+  </body>
 </html>
