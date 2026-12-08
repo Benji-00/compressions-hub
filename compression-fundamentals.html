@@ -218,162 +218,7 @@
 
       <h2>2. Concept diagram</h2>
       <figure>
-        <svg
-          viewBox="0 0 720 250"
-          role="img"
-          aria-labelledby="dt dd"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <title id="dt">General encode and decode pipeline</title>
-          <desc id="dd">
-            Input data goes through redundancy removal, optional quantization
-            for lossy coding, entropy coding, bitstream, then entropy decoding,
-            inverse transform and output. Lossless skips quantization.
-          </desc>
-          <defs>
-            <marker
-              id="a"
-              markerWidth="8"
-              markerHeight="8"
-              refX="7"
-              refY="4"
-              orient="auto"
-            >
-              <path d="M0,0 L8,4 L0,8z" fill="#52636a" />
-            </marker>
-          </defs>
-          <g
-            font-family="system-ui,sans-serif"
-            font-size="13"
-            text-anchor="middle"
-          >
-            <rect
-              x="10"
-              y="20"
-              width="100"
-              height="50"
-              rx="6"
-              fill="#e8f1f2"
-              stroke="#0b6e7f"
-            />
-            <text x="60" y="42" fill="#1d2a2f">Original</text>
-            <text x="60" y="58" fill="#1d2a2f">data</text>
-            <rect
-              x="150"
-              y="20"
-              width="120"
-              height="50"
-              rx="6"
-              fill="#e8f1f2"
-              stroke="#0b6e7f"
-            />
-            <text x="210" y="42" fill="#1d2a2f">Remove</text>
-            <text x="210" y="58" fill="#1d2a2f">redundancy</text>
-            <rect
-              x="310"
-              y="20"
-              width="120"
-              height="50"
-              rx="6"
-              fill="#fdebd3"
-              stroke="#b86a00"
-              stroke-dasharray="5 3"
-            />
-            <text x="370" y="42" fill="#1d2a2f">Quantization</text>
-            <text x="370" y="58" fill="#1d2a2f">(lossy only)</text>
-            <rect
-              x="470"
-              y="20"
-              width="110"
-              height="50"
-              rx="6"
-              fill="#e8f1f2"
-              stroke="#0b6e7f"
-            />
-            <text x="525" y="42" fill="#1d2a2f">Entropy</text>
-            <text x="525" y="58" fill="#1d2a2f">coding</text>
-            <rect
-              x="615"
-              y="20"
-              width="95"
-              height="50"
-              rx="6"
-              fill="#d8ead3"
-              stroke="#3b7d2c"
-            />
-            <text x="662" y="42" fill="#1d2a2f">Bitstream</text>
-            <text x="662" y="58" fill="#1d2a2f">(file)</text>
-            <path
-              d="M110 45H148M270 45H308M430 45H468M580 45H613"
-              stroke="#52636a"
-              stroke-width="1.5"
-              marker-end="url(#a)"
-            />
-            <path
-              d="M210 72 Q290 120 525 72"
-              fill="none"
-              stroke="#3b7d2c"
-              stroke-width="1.5"
-              stroke-dasharray="5 3"
-              marker-end="url(#a)"
-            />
-            <text x="370" y="112" fill="#3b7d2c">
-              Lossless path skips quantization
-            </text>
-            <rect
-              x="10"
-              y="170"
-              width="100"
-              height="50"
-              rx="6"
-              fill="#e8f1f2"
-              stroke="#0b6e7f"
-            />
-            <text x="60" y="192" fill="#1d2a2f">Reconstructed</text>
-            <text x="60" y="208" fill="#1d2a2f">data</text>
-            <rect
-              x="150"
-              y="170"
-              width="120"
-              height="50"
-              rx="6"
-              fill="#e8f1f2"
-              stroke="#0b6e7f"
-            />
-            <text x="210" y="192" fill="#1d2a2f">Inverse</text>
-            <text x="210" y="208" fill="#1d2a2f">transform</text>
-            <rect
-              x="310"
-              y="170"
-              width="120"
-              height="50"
-              rx="6"
-              fill="#fdebd3"
-              stroke="#b86a00"
-              stroke-dasharray="5 3"
-            />
-            <text x="370" y="192" fill="#1d2a2f">Dequantization</text>
-            <text x="370" y="208" fill="#1d2a2f">(lossy only)</text>
-            <rect
-              x="470"
-              y="170"
-              width="110"
-              height="50"
-              rx="6"
-              fill="#e8f1f2"
-              stroke="#0b6e7f"
-            />
-            <text x="525" y="192" fill="#1d2a2f">Entropy</text>
-            <text x="525" y="208" fill="#1d2a2f">decoding</text>
-            <path
-              d="M662 72V195H582M468 195H432M308 195H272M148 195H112"
-              stroke="#52636a"
-              stroke-width="1.5"
-              fill="none"
-              marker-end="url(#a)"
-            />
-          </g>
-        </svg>
+        c:\Users\vyoee\Downloads\flow chart.jpg
         <figcaption>
           Figure 1. Generic compression pipeline. Structure based on the general
           source-coding model in Shannon (1948), Resource 1
@@ -491,10 +336,13 @@ Ratio : 10 / 8 => 1.25 : 1</pre
       </div>
       <p class="meta">
         Sources: lossless audio range from
-        <a href="https://doi.org/10.3390/info9070155">Information 2018, 9(7), 155</a>;
-        lossy audio range from
-        <a href="https://classes.engineering.wustl.edu/ese497/images/9/9b/Audio_Compression_ARB.pdf">WUSTL ESE 497 audio compression notes</a>.
-        Ratios vary with content and settings.
+        <a href="https://doi.org/10.3390/info9070155"
+          >Information 2018, 9(7), 155</a
+        >; lossy audio range from
+        <a
+          href="https://classes.engineering.wustl.edu/ese497/images/9/9b/Audio_Compression_ARB.pdf"
+          >WUSTL ESE 497 audio compression notes</a
+        >. Ratios vary with content and settings.
       </p>
 
       <h3>Table 2. Basic coding methods</h3>
@@ -648,9 +496,9 @@ Ratio : 10 / 8 => 1.25 : 1</pre
         I used Claude to clarify the idea of entropy, suggest an outline, and
         improve my English. I also used Claude to draft the layout and text of
         the homepage, Resource library and Team contributions pages, and I
-        reviewed and edited them. I wrote the explanations myself, and checked every
-        technical claim and link against the sources listed in Section 7. AI
-        output was not used as a source.
+        reviewed and edited them. I wrote the explanations myself, and checked
+        every technical claim and link against the sources listed in Section 7.
+        AI output was not used as a source.
       </p>
     </main>
     <footer>
